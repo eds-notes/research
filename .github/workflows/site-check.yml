@@ -1,0 +1,109 @@
+# Site check for the EDS research mirror (eds-notes/research).
+#
+# Runs on every push to main and once a day. It validates only the
+# published files: no placeholder text, no leaked private strings,
+# no http:// article link, every internal link resolves to a file
+# in the repo, and the live site answers 200. It needs no secrets
+# and references no token. The JVM server tests stay in the app
+# repo, where they run; this workflow is the repo-side guard.
+# The publish-time link-health check in the server (DOI shape,
+# http upgraded, PMID linked, Crossref enrichment) is the
+# build-side guard; this workflow is the second line that
+# catches anything that reached the repo anyway.
+name: site-check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * *"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No placeholder text
+        run: |
+          set -e
+          if grep -RInE "TODO|FIXME|XXX|Lorem ipsum|placeholder" -- *.html .nojekyll; then
+            echo "placeholder text found in the published files" >&2
+            exit 1
+          fi
+
+      - name: No leaked private strings
+        run: |
+          set -e
+          if grep -RIniE "hickory haven|192\.168\.1\.186|localhost:8081|dominic|muse|LIBRARY_GITHUB_TOKEN|hickoryhaven" -- *.html; then
+            echo "leaked private string found in the published files" >&2
+            exit 1
+          fi
+
+      - name: Only the mailto address may name the owner
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, re, sys
+          # The only email address in the HTML is the public
+          # mailto address, and the owner's name appears nowhere
+          # except inside it. The name itself is not spelled out
+          # in this file: the checked fragment is derived from
+          # the mailto address (its local part's first four
+          # letters), so this file never carries the name.
+          mailto = "seanmrobe@gmail.com"
+          fragment = mailto.split("@")[0][:4]
+          bad = []
+          for path in sorted(glob.glob("*.html")):
+              text = open(path, encoding="utf-8").read()
+              for m in re.finditer(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text):
+                  if m.group(0) != mailto:
+                      bad.append(f"{path}: unexpected email {m.group(0)}")
+              stripped = text.replace(mailto, "")
+              for m in re.finditer(re.escape(fragment), stripped, re.IGNORECASE):
+                  bad.append(f"{path}: owner name outside the mailto address at offset {m.start()}")
+          if bad:
+              print("\n".join(bad), file=sys.stderr)
+              sys.exit(1)
+          PY
+
+      - name: No http article link
+        run: |
+          set -e
+          if grep -RIn 'href="http://' -- *.html; then
+            echo "an http:// article link shipped; article links must be https://" >&2
+            exit 1
+          fi
+
+      - name: Every internal link resolves
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, os, re, sys
+          files = set(glob.glob("*.html")) | {".nojekyll"}
+          bad = []
+          for path in sorted(glob.glob("*.html")):
+              text = open(path, encoding="utf-8").read()
+              for href in re.findall(r'href="([^"#]+)(?:#[^"]*)?"', text):
+                  if href.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  target = href.lstrip("./")
+                  if target == "":
+                      target = "index.html"
+                  if target not in files and not os.path.exists(target):
+                      bad.append(f"{path}: internal link {href} has no file")
+          if bad:
+              print("\n".join(bad), file=sys.stderr)
+              sys.exit(1)
+          PY
+
+      - name: Live site returns 200
+        run: |
+          set -e
+          for page in "" 2026.html 2025.html years.html thanks.html; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://eds-notes.github.io/research/$page")
+            if [ "$code" != "200" ]; then
+              echo "https://eds-notes.github.io/research/$page returned $code" >&2
+              exit 1
+            fi
+          done
