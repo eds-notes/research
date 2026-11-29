@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General EDS — EDS research (printable)</title>
+<style>
+:root{--fs-body:16px;--lh-body:26px;--fs-title:32px;--lh-title:40px;--fs-h1:26px;--lh-h1:32px;--fs-h2:22px;--lh-h2:28px;--fs-h4:17px;--lh-h4:22px;--fs-ref:14px;--lh-ref:20px;--fs-refnum:13px;--fs-sup:12px;--fs-notice:15px;--lh-notice:20px;--fs-toc:15px;--lh-toc:22px;--fs-toc-title:15px;--fs-footer:13px;--lh-footer:19px}
+html.text-small{--fs-body:14px;--lh-body:23px;--fs-title:28px;--lh-title:35px;--fs-h1:23px;--lh-h1:29px;--fs-h2:20px;--lh-h2:26px;--fs-h4:16px;--lh-h4:21px;--fs-ref:13px;--lh-ref:19px;--fs-refnum:12px;--fs-sup:11px;--fs-notice:14px;--lh-notice:19px;--fs-toc:14px;--lh-toc:22px;--fs-toc-title:14px;--fs-footer:12px;--lh-footer:18px}
+html.text-large{--fs-body:18px;--lh-body:29px;--fs-title:36px;--lh-title:45px;--fs-h1:29px;--lh-h1:36px;--fs-h2:24px;--lh-h2:30px;--fs-h4:19px;--lh-h4:24px;--fs-ref:15px;--lh-ref:22px;--fs-refnum:14px;--fs-sup:13px;--fs-notice:16px;--lh-notice:22px;--fs-toc:16px;--lh-toc:24px;--fs-toc-title:16px;--fs-footer:14px;--lh-footer:20px}
+html.text-xl{--fs-body:20px;--lh-body:32px;--fs-title:40px;--lh-title:50px;--fs-h1:32px;--lh-h1:40px;--fs-h2:26px;--lh-h2:33px;--fs-h4:20px;--lh-h4:26px;--fs-ref:16px;--lh-ref:24px;--fs-refnum:15px;--fs-sup:14px;--fs-notice:17px;--lh-notice:23px;--fs-toc:17px;--lh-toc:26px;--fs-toc-title:17px;--fs-footer:14px;--lh-footer:20px}
+html.text-huge{--fs-body:24px;--lh-body:39px;--fs-title:48px;--lh-title:60px;--fs-h1:39px;--lh-h1:48px;--fs-h2:33px;--lh-h2:42px;--fs-h4:26px;--lh-h4:33px;--fs-ref:21px;--lh-ref:30px;--fs-refnum:20px;--fs-sup:18px;--fs-notice:23px;--lh-notice:30px;--fs-toc:23px;--lh-toc:33px;--fs-toc-title:23px;--fs-footer:20px;--lh-footer:29px}
+body{font-family:system-ui,sans-serif;font-size:var(--fs-body);line-height:var(--lh-body);color:#202122;background:#fff;margin:0 auto;padding:0 16px 32px;max-width:720px}
+header.site{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f8f9fa;margin:0 calc(50% - 50vw);padding:12px calc(50vw - 50%)}
+header.site nav{font-family:system-ui,sans-serif;font-size:14px;line-height:22px}
+header.site nav a{display:inline-block;padding:12px 6px;margin-right:6px}
+header.site nav a[aria-current="page"]{font-weight:bold;text-decoration:none;color:#202122}
+.text-size-control{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:system-ui,sans-serif;font-size:14px;line-height:22px;flex:none}
+.text-size-control label{flex:none}
+.text-size-control select{font:inherit;padding:6px 4px;border:1px solid #72777d;background:#fff;color:#202122}
+@media (max-width:719px){.text-size-control label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+a{color:#3366cc;text-decoration:none}
+a:visited{color:#795cb2}
+a:hover,a:focus{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:2px solid #3366cc;outline-offset:1px}
+h1{font-family:"Linux Libertine",Georgia,Times,serif;font-size:var(--fs-title);line-height:var(--lh-title);font-weight:normal;margin:12px 0 16px}
+h2{font-family:"Linux Libertine",Georgia,Times,serif;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:normal;border-bottom:1px solid #c8ccd1;margin:14px 0 8px;padding-bottom:10px}
+h2.references-heading{font-size:var(--fs-h2);line-height:var(--lh-h2);border-bottom:none;border-top:1px solid #c8ccd1;padding-top:12px;margin-top:24px}
+h3{font-family:"Linux Libertine",Georgia,Times,serif;font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:normal;border-bottom:1px solid #c8ccd1;margin:14px 0 8px;padding-bottom:10px}
+h4{font-family:"Linux Libertine",Georgia,Times,serif;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:normal}
+p.notice{font-family:system-ui,sans-serif;font-size:var(--fs-notice);line-height:var(--lh-notice);background:#f8f9fa;border:1px solid #a2a9b1;border-left:10px solid #3366cc;padding:4px 8px;display:flex;align-items:center;gap:8px}
+p.notice .notice-icon{flex:none;width:40px;height:40px}
+ul{padding-left:14px;margin:0 0 12px}
+sup{font-size:var(--fs-sup)}
+li{margin-bottom:0;padding:2px 0;overflow-wrap:break-word}
+p{margin:0 0 12px;overflow-wrap:break-word}
+details.section summary{list-style:none;cursor:pointer;display:flex;align-items:center;border-bottom:1px solid #c8ccd1;padding:14px 0 10px;margin-bottom:8px}
+details.section summary::-webkit-details-marker{display:none}
+details.section summary::marker{content:""}
+details.section summary .chevron{font-size:14px;color:#54595d;padding-right:8px;flex:none}
+details.section summary .chevron::before{content:"▴"}
+details.section:not([open]) summary .chevron::before{content:"▾"}
+details.section summary h2,details.section summary h3{flex:1;margin:0;padding-bottom:0;border-bottom:none}
+details.section summary h2.references-heading{border-top:none;margin-top:0;padding-top:0}
+details.section.subsection{margin-left:2em}
+.section-anchor{display:block;scroll-margin-top:72px}
+details.contents{font-family:system-ui,sans-serif;margin:12px 0;border:1px solid #aaa;background:#f8f9fa;padding:7px;display:table;max-width:100%;box-sizing:border-box;font-size:95%}
+details.contents summary{font-size:var(--fs-toc-title);line-height:var(--lh-toc);font-weight:bold;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;padding:11px 0}
+details.contents summary::-webkit-details-marker{display:none}
+details.contents summary::marker{content:""}
+details.contents summary .chevron{font-size:14px;color:#54595d;padding-right:8px;flex:none}
+details.contents summary .chevron::before{content:"▴"}
+details.contents:not([open]) summary .chevron::before{content:"▾"}
+details.contents summary h2{display:inline;font-family:system-ui,sans-serif;font-size:var(--fs-toc-title);line-height:var(--lh-toc);font-weight:bold;border-bottom:none;margin:0;padding:0}
+details.contents summary .toctoggle{font-size:12px;line-height:var(--lh-toc);font-weight:normal;margin-left:4px}
+details.contents summary .toctoggle::before{content:"[hide]"}
+details.contents:not([open]) summary .toctoggle::before{content:"[show]"}
+details.contents ul{list-style:none;margin:4px 0;padding:0}
+details.contents ul ul{margin:0 0 0 2em;padding:0}
+details.contents li{margin-bottom:0;padding:2px 0}
+details.contents li a{display:block;padding:11px 0;font-family:system-ui,sans-serif;font-size:var(--fs-toc);line-height:var(--lh-toc)}
+details.contents .tocnumber,details.contents .toctext,details.contents .toccount{display:table-cell;text-decoration:inherit}
+details.contents .tocnumber{padding-right:0.5em;color:#000}
+details.contents .toccount{padding-left:0.5em;color:#202122;text-decoration:none}
+details.contents details.tocmonth summary{justify-content:flex-start;padding:0;font-weight:normal}
+details.contents details.tocmonth summary::-webkit-details-marker{display:none}
+details.contents details.tocmonth summary::marker{content:""}
+details.contents details.tocmonth summary .chevron{padding:11px 8px 11px 0}
+details.contents details.tocmonth summary .chevron::before{content:"▾"}
+details.contents details.tocmonth[open] summary .chevron::before{content:"▴"}
+details.contents details.tocmonth summary a{flex:1}
+footer.site{font-family:system-ui,sans-serif;font-size:var(--fs-footer);line-height:var(--lh-footer);margin-top:24px;color:#54595d}
+footer.site .last-edited{background:#eaecf0;margin:0 calc(50% - 50vw);padding:12px calc(50vw - 50%);font-size:var(--fs-footer);line-height:var(--lh-footer);font-weight:bold;color:#202122}
+footer.site .last-edited .clock{font-size:16px;font-weight:normal}
+ol.references{font-size:var(--fs-ref);line-height:var(--lh-ref);list-style:none;padding-left:0}
+ol.references li{display:flex;overflow-wrap:break-word;padding:4px 0}
+ol.references .refnum{flex:none;color:#3366cc;font-size:var(--fs-refnum);line-height:var(--lh-ref);padding-right:8px}
+ol.references .backlink{flex:none;padding-right:8px}
+ol.references .reftext{flex:1;min-width:0}
+.bug-overlay{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;padding:24px 12px;z-index:10;overflow-y:auto}
+.bug-overlay:target{display:flex}
+.bug-box{background:#fff;max-width:480px;width:100%;padding:16px;border:1px solid #a2a9b1;font-family:system-ui,sans-serif;font-size:var(--fs-body);line-height:var(--lh-body);max-height:90vh;overflow-y:auto}
+.bug-box label{display:block;margin:10px 0 4px;font-weight:bold}
+.bug-box input,.bug-box textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid #72777d}
+.bug-box textarea{min-height:120px}
+.bug-box button{font:inherit;font-size:var(--fs-notice);padding:12px 10px;margin:12px 8px 0 0;border:1px solid #3366cc;color:#3366cc;background:#fff}
+.bug-box .gotcha{display:none}
+.back-to-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;width:44px;height:44px;border-radius:50%;background:#3366cc;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s;visibility:hidden}
+.back-to-top.is-visible{display:flex;opacity:.92;visibility:visible;transform:translateY(0)}
+.back-to-top:hover,.back-to-top:focus-visible{opacity:1}
+.back-to-top svg{flex:none}
+@media (min-width:720px){.back-to-top{right:24px;bottom:24px}}
+@media (prefers-reduced-motion: reduce){.back-to-top{transition:none}}
+@media (prefers-color-scheme: dark){body{background:#202122;color:#eaecf0}a{color:#88a3e8}a:visited{color:#88a3e8}h1,h2,h3,h4{color:#f8f9fa}header.site{background:#101418}header.site nav a[aria-current="page"]{color:#eaecf0}details.contents{background:#101418}details.contents li a{color:#eaecf0}details.contents .tocnumber{color:#eaecf0}details.contents .toccount{color:#eaecf0}ol.references{color:#eaecf0}ol.references .refnum{color:#88a3e8}p.notice{background:#101418;color:#eaecf0}footer.site{color:#eaecf0}footer.site .last-edited{background:#101418;color:#eaecf0}details.section summary .chevron,details.contents summary .chevron{color:#eaecf0}.bug-box{background:#202122;color:#eaecf0}.bug-box input,.bug-box textarea{background:#202122;color:#eaecf0}.bug-box button{border-color:#88a3e8;color:#88a3e8;background:#202122}.text-size-control select{background:#202122;color:#eaecf0}.back-to-top{background:#88a3e8;color:#202122}}
+@media print{header.site{display:none}.bug-overlay{display:none!important}a{text-decoration:underline}}
+@media print{.back-to-top{display:none!important}}
+</style>
+<script>(function(){try{var v=localStorage.getItem("eds-text-size");if(v==="small"||v==="large"||v==="xl"||v==="huge"){document.documentElement.classList.add("text-"+v);}}catch(e){}})();document.addEventListener("DOMContentLoaded",function(){var s=document.getElementById("text-size");if(s){try{var v=localStorage.getItem("eds-text-size");if(v)s.value=v;}catch(e){}s.addEventListener("change",function(){var v=s.value;var h=document.documentElement;h.classList.remove("text-small","text-large","text-xl","text-huge");if(v!=="standard")h.classList.add("text-"+v);try{localStorage.setItem("eds-text-size",v);}catch(e){}});}var b=document.querySelector(".back-to-top");var t=document.getElementById("top");if(b){var show=function(){if(window.scrollY>window.innerHeight){b.classList.add("is-visible")}else{b.classList.remove("is-visible")}};window.addEventListener("scroll",show,{passive:true});window.addEventListener("resize",show);show();b.addEventListener("click",function(e){e.preventDefault();var reduce=false;try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(err){}window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});if(t){try{t.focus({preventScroll:true})}catch(err){}}});}});</script>
+</head>
+<body>
+<main>
+<h1>General EDS</h1>
+<p class="notice"><svg class="notice-icon" aria-hidden="true" viewBox="0 0 62 62" width="40" height="40"><defs><radialGradient id="notice-shadow"><stop offset="0" stop-color="silver"/><stop offset=".88" stop-color="silver"/><stop offset="1" stop-color="silver" stop-opacity="0"/></radialGradient><linearGradient id="notice-blue" x1="42.986" x2="22.014" y1="7.013" y2="51.987" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9ecefe"/><stop offset="1" stop-color="#1388ee"/></linearGradient><linearGradient id="notice-edge" x1="54.51" x2="9.547" y1="41.179" y2="16.249" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1976d9"/><stop offset="1" stop-color="#3e73d3"/></linearGradient></defs><circle cx="32.5" cy="29.5" r="26.5" fill="url(#notice-shadow)" transform="matrix(1.0648 0 0 1.06482 -2.1 1.086)"/><circle cx="31" cy="31" r="25.8" fill="url(#notice-blue)" stroke="url(#notice-edge)" stroke-width="2"/><path fill="#fff" d="M23 25h12v19h4v4H23v-4h4V28h-4v-3z"/><circle cx="31" cy="17" r="4" fill="#fff"/><path fill="#fff" d="M54.02 40.251a24.823 24.824 0 1 1 .181-.463" opacity=".08"/></svg><span>This is research information only, not medical advice.</span></p>
+<p>Every entry here is research about Ehlers-Danlos syndrome (EDS), or about a related condition as it relates to EDS. This is research information only, not medical advice.</p>
+<p><a href="index.html">Ehlers-Danlos syndrome research</a> is the index of years. This page lists every article in this subcategory across all years, newest first.</p>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>November 2026</h2></summary>
+<span class="section-anchor" id="november-2026"></span>
+<ul>
+<li><a href="https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1888481/full">"Expanding neurologic phenotypes in Ehlers-Danlos syndromes: a narrative review."</a> Narrative review of 56 publications covering autonomic dysfunction, small fiber neuropathy, and structural neurologic complications including craniocervical instability; CCI diagnosis in EDS remains controversial, with proposed thresholds (clivo-axial angle under 135 degrees, Harris over 12 mm, Grabb-Oakes over 9 mm) not universally validated.<sup id="cite-1"><a href="#ref-1">[1]</a></sup></li>
+<li>"Zevra Therapeutics Reports Third Quarter 2026 Financial Results and Corporate Update." Company announcement, not a peer-reviewed journal article. The Phase 3 DiSCOVER trial of celiprolol for vascular EDS enrolled six patients in Q3 2026, bringing total enrollment to 72.<sup id="cite-2"><a href="#ref-2">[2]</a></sup></li>
+<li><a href="https://mdpi.com/2075-4426/16/11/559">"When Connective Tissue Becomes Neurological: A Perspective on Structural Vulnerability, Dynamic Pathology, and the Nervous System."</a> A perspective on connective tissue, the nervous system, and structural vulnerability; it critically appraises CCI imaging and surgical series.<sup id="cite-3"><a href="#ref-3">[3]</a></sup></li>
+<li><a href="https://doi.org/10.1136/rapm-2026-108633">"Interpreting the time course of lidocaine effectiveness in Ehlers-Danlos syndrome."</a> Letter to the editor, not original research.<sup id="cite-4"><a href="#ref-4">[4]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>October 2026</h2></summary>
+<span class="section-anchor" id="october-2026"></span>
+<ul>
+<li>"Novellia Research Finds Health Systems Typically Miss a Third of an Ehlers-Danlos Patient's Medical History, Complicating Diagnosis and Research." Company research announcement, presented as Poster #IR026 at the NORD Rare Diseases and Orphan Products Breakthrough Summit; not a peer-reviewed journal article.<sup id="cite-5"><a href="#ref-5">[5]</a></sup></li>
+<li>"Researchers Link Fragile X Premutation to EDS Phenotype." Secondary report of a pilot study; no journal or primary study citation was given, so this is logged here but not presented as confirmed research.<sup id="cite-6"><a href="#ref-6">[6]</a></sup></li>
+<li><a href="https://doi.org/10.1136/rapm-2026-107817">"Association between Ehlers-Danlos syndrome and complex regional pain syndrome: a large nationwide claims database study."</a> Large nationwide claims database study.<sup id="cite-7"><a href="#ref-7">[7]</a></sup></li>
+<li><a href="https://doi.org/10.1136/rapm-2026-108512">"Ehlers-Danlos syndrome and complex regional pain syndrome: counting codes versus counting disease?."</a><sup id="cite-8"><a href="#ref-8">[8]</a></sup></li>
+<li><a href="https://doi.org/10.1136/jmg-2025-111346">"Enrichment of an Ehlers-Danlos-like phenotype in women with the FMR1 premutation: a pilot study."</a><sup id="cite-9"><a href="#ref-9">[9]</a></sup></li>
+<li><a href="https://doi.org/10.1117/1.BIOS.3.1.015002">"Label-free differentiation of classical and hypermobile Ehlers-Danlos syndromes using Mueller matrix polarimetry."</a> Mueller matrix polarimetry distinguishing classical and hypermobile EDS.<sup id="cite-10"><a href="#ref-10">[10]</a></sup></li>
+<li><a href="https://doi.org/10.70278/aanaj/.0000001099">"Anesthesia Clinical Practice Guidelines for Ehlers-Danlos Syndrome: A Modified Delphi Survey."</a> First consensus-based anesthesia practice guidelines for EDS.<sup id="cite-11"><a href="#ref-11">[11]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>September 2026</h2></summary>
+<span class="section-anchor" id="september-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.7759/cureus.115879">"Acupuncture-Induced Pneumothorax Following Thoracic Acupuncture in a Patient With Ehlers-Danlos Syndrome: A Case Report."</a> Single case report of acupuncture-induced pneumothorax in a young woman with EDS and chronic refractory cluster headaches.<sup id="cite-12"><a href="#ref-12">[12]</a></sup></li>
+<li><a href="https://doi.org/10.1002/arj.70608">"Ehlers-Danlos Patients Achieve High Satisfaction and Clinically Meaningful Outcomes After Combined Hip Arthroscopy and Periacetabular Osteotomy: A Comparative Study With Non-Ehlers-Danlos Syndrome Patients."</a> Comparative study of 26 EDS and 103 non-EDS patients after combined hip arthroscopy and periacetabular osteotomy found over 80% satisfaction in both groups, though fewer EDS patients reached the patient acceptable symptom state for physical function.<sup id="cite-13"><a href="#ref-13">[13]</a></sup></li>
+<li><a href="https://doi.org/10.7759/cureus.116796">"Left Ventricular Outflow Tract Obstruction From Proximal Intimo-Intimal Intussusception: A Fatal Complication of Acute Type A Aortic Dissection."</a> Single case report of a fatal type A aortic dissection in a 26-year-old woman with EDS, complicated by a dissection flap obstructing the left ventricular outflow tract.<sup id="cite-14"><a href="#ref-14">[14]</a></sup></li>
+<li><a href="https://doi.org/10.1016/j.jss.2026.08.048">"Management and Outcomes of Abdominal Wall Reconstruction in Ehlers-Danlos Syndrome: A Scoping Review."</a> Scoping review of 9 studies (28 patients) on abdominal wall reconstruction in EDS; oversized mesh augmentation and meticulous tissue handling were the main strategies, and wound dehiscence was the most common complication.<sup id="cite-15"><a href="#ref-15">[15]</a></sup></li>
+<li><a href="https://doi.org/10.7759/cureus.116640">"Refractory Gastroparesis in Ehlers-Danlos Syndrome: Failure of Pyloric-Directed Therapy Despite Normal Pyloric Physiology."</a> Single case report of severe refractory gastroparesis in EDS with no response to pyloric-directed therapy despite normal pyloric physiology; improved after gastric electrical stimulator placement.<sup id="cite-16"><a href="#ref-16">[16]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>July 2026</h2></summary>
+<span class="section-anchor" id="july-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1007/s11916-026-01532-1">"Emerging Clinical Concepts in Pain Management of Ehlers-Danlos Syndrome."</a> Narrative review of pain phenotypes and mechanisms in EDS; multidisciplinary, mechanism-informed care forms the bedrock of management, but high-quality evidence for interventional and specific drug regimens remains sparse.<sup id="cite-17"><a href="#ref-17">[17]</a></sup></li>
+<li><a href="https://doi.org/10.36469/001c.145941">"Understanding Ehlers-Danlos Syndrome: A Claims-Based Analysis of Healthcare Cost Patterns."</a> Claims analysis of 4,765 newly diagnosed EDS patients found annual costs rose from $19,733 pre-diagnosis to $28,922 in year 1, then fell to $21,804 in year 2.<sup id="cite-18"><a href="#ref-18">[18]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>June 2026</h2></summary>
+<span class="section-anchor" id="june-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.2147/opth.s600529">"Ophthalmic Implications of Ehlers-Danlos Syndrome."</a> Survey of 766 people with EDS found dry eye, strabismus, myopia and other eye conditions were common and presented earlier than expected.<sup id="cite-19"><a href="#ref-19">[19]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>May 2026</h2></summary>
+<span class="section-anchor" id="may-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1002/atn2.70104">"Anterior Capsular Reconstruction With Dermal Allograft Augmentation for Multidirectional Shoulder Instability."</a> Surgical technique description for open anterior capsular reconstruction with dermal allograft augmentation in a patient with EDS and recurrent multidirectional shoulder instability.<sup id="cite-20"><a href="#ref-20">[20]</a></sup></li>
+<li><a href="https://doi.org/10.1038/s41433-026-04496-z">"Association between ocular manifestations and incident cardiovascular comorbidities in Ehlers Danlos Syndrome."</a> Retrospective cohort of 13,197 matched EDS patients per group found those with ocular manifestations had higher risk of subsequent cardiovascular comorbidities (RR 1.24).<sup id="cite-21"><a href="#ref-21">[21]</a></sup></li>
+<li><a href="https://doi.org/10.1016/j.eucr.2026.103484">"Single-port robotic nephropexy for symptomatic nephroptosis in a young female: A case report."</a> Single case report of single-port robotic nephropexy for symptomatic nephroptosis in a 21-year-old woman with EDS, with complete symptom resolution at 3 months.<sup id="cite-22"><a href="#ref-22">[22]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>April 2026</h2></summary>
+<span class="section-anchor" id="april-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1002/atn2.70017">"Arthroscopic Anterior and Posterior Glenohumeral Capsular Augmentation With Gracilis Allograft."</a> Surgical technique description for arthroscopic anterior and posterior capsular augmentation with gracilis allograft for multidirectional instability in connective tissue disorders such as EDS.<sup id="cite-23"><a href="#ref-23">[23]</a></sup></li>
+<li><a href="https://doi.org/10.2106/jbjs.cc.25.00598">"Lateral Circumflex Femoral Artery Pseudoaneurysm Post-Hip Arthroscopy and Periacetabular Osteotomy in Ehlers-Danlos Syndrome: A Case Report."</a> Single case report of a lateral circumflex femoral artery pseudoaneurysm after hip arthroscopy and periacetabular osteotomy in an 18-year-old woman with EDS, treated by coil embolization.<sup id="cite-24"><a href="#ref-24">[24]</a></sup></li>
+<li><a href="https://doi.org/10.1016/j.ssmmh.2026.100634">"Painful subjects: the sociogenic processing of pain in individuals with Ehlers-Danlos syndromes."</a> Qualitative study of 39 people with EDS found clinician doubt about their pain shaped how they perceived and reported it.<sup id="cite-25"><a href="#ref-25">[25]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>March 2026</h2></summary>
+<span class="section-anchor" id="march-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1111/jdv.70437">"A novel variant of Ehlers-Danlos-syndrome with COL1A2 mutation."</a><sup id="cite-26"><a href="#ref-26">[26]</a></sup></li>
+<li><a href="https://doi.org/10.1136/rapm-2025-107416">"Patients with Ehlers-Danlos syndrome experience reduced effectiveness of lidocaine local anesthetic: a randomized cross-over clinical trial."</a> Randomized cross-over trial of 91 EDS patients and 44 controls found reduced effectiveness and shorter duration of lidocaine local anesthetic in EDS.<sup id="cite-27"><a href="#ref-27">[27]</a></sup></li>
+<li><a href="https://doi.org/10.1007/s43465-026-01752-y">"Total Joint Arthroplasty in Ehlers-Danlos Syndrome Is Associated with Increased Instability and Revision: A Systematic Review and Meta-analysis."</a> Systematic review and meta-analysis of 9 cohort studies with over 415,000 patients found higher risks of instability or dislocation and revision after total joint arthroplasty in EDS.<sup id="cite-28"><a href="#ref-28">[28]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>February 2026</h2></summary>
+<span class="section-anchor" id="february-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1182/blood.2025029912">"Platelet defects in patients and mice with Ehlers-Danlos syndrome."</a> Platelet studies in people with EDS and a Col5a1 mouse model of classical EDS showed reduced integrin activation and impaired aggregation and spreading.<sup id="cite-29"><a href="#ref-29">[29]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>January 2026</h2></summary>
+<span class="section-anchor" id="january-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1016/j.ijporl.2026.112719">"Postoperative complications following tonsillectomy in children with Ehlers-Danlos Syndrome."</a><sup id="cite-30"><a href="#ref-30">[30]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>December 2025</h2></summary>
+<span class="section-anchor" id="december-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.3390/ijms262411848">"Assessment of Collagen and Fibroblast Properties via Label-Free Higher Harmonic Generation Microscopy in Three-Dimensional Models of Osteogenesis Imperfecta and Ehlers-Danlos Syndrome."</a> In 3D fibroblast cultures, EDS-derived cells produced thinner collagen fibres than controls, while osteogenesis imperfecta cells secreted less collagen.<sup id="cite-31"><a href="#ref-31">[31]</a></sup></li>
+<li><a href="https://doi.org/10.7759/cureus.98693">"Heart Rate Variability and Intrinsic Autonomic Coupling in Ehlers-Danlos Syndrome."</a> Cross-sectional study of 30 EDS patients and 30 controls found higher resting heart rate and altered heart rate variability in EDS.<sup id="cite-32"><a href="#ref-32">[32]</a></sup></li>
+<li><a href="https://doi.org/10.7759/cureus.98522">"Novel Use of Meniscal Allograft Arthroplasty for Basal Joint Arthritis in a Patient With Ehlers-Danlos Syndrome: A Case Report."</a> Single case report of a 56-year-old woman with EDS treated with meniscal allograft arthroplasty for thumb carpometacarpal arthritis, with reduced pain and return to baseline function at six months.<sup id="cite-33"><a href="#ref-33">[33]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>October 2025</h2></summary>
+<span class="section-anchor" id="october-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1007/s00415-025-13416-2">"Idiopathic intracranial hypertension and Ehlers-Danlos syndrome: a case series."</a> Case series of three EDS patients with idiopathic intracranial hypertension, all with elevated lumbar puncture opening pressures and no papilledema.<sup id="cite-34"><a href="#ref-34">[34]</a></sup></li>
+<li><a href="https://doi.org/10.1016/j.eats.2025.103902">"Surgical Management of Combined Patellofemoral and Proximal Tibiofibular Joint Instability in a Patient With Ehlers-Danlos Syndrome."</a> Technical note describing combined medial patellofemoral ligament reconstruction, tibial tubercle osteotomy and proximal tibiofibular joint stabilisation for dual instability in a patient with EDS.<sup id="cite-35"><a href="#ref-35">[35]</a></sup></li>
+<li><a href="https://doi.org/10.3389/fneur.2025.1648702">"Neurobiological and neuropsychological disturbance in EDS."</a> Review of neurobiological and neuropsychological disturbance across the 13 EDS subtypes, covering Chiari malformations, craniocervical instability, small fiber neuropathy and mental health effects.<sup id="cite-36"><a href="#ref-36">[36]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>September 2025</h2></summary>
+<span class="section-anchor" id="september-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.14309/crj.0000000000001823">"Evidence of Altered Enteric Nervous System Structure Associated With Severe Dysmotility in a Patient With Ehlers-Danlos Syndrome."</a> Single case report of an EDS patient with severe gut dysmotility whose myenteric plexus interganglionic distance (~800 um) exceeded the normal range (380-570 um).<sup id="cite-37"><a href="#ref-37">[37]</a></sup></li>
+<li><a href="https://doi.org/10.1111/ddg.15812">"Interventional varicose vein therapy using endoluminal laser ablation (1940 nm) in patients with Ehlers-Danlos syndromes: two case reports."</a> Two case reports of endoluminal laser ablation (1940 nm) for varicose veins in EDS, achieving vessel closure without intra- or postoperative complications.<sup id="cite-38"><a href="#ref-38">[38]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>August 2025</h2></summary>
+<span class="section-anchor" id="august-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1007/s10620-025-09283-6">"Refractory Gastrojejunal Anastomosis Stenosis After TORe in a Patient with Ehlers-Danlos Syndrome."</a><sup id="cite-39"><a href="#ref-39">[39]</a></sup></li>
+<li><a href="https://doi.org/10.1007/s00264-025-06632-y">"Survival of anterior cruciate ligament  reconstruction in patients with Ehlers-Danlos syndrome: A comparison with anatomic risk factors in existing literature."</a> Retrospective review of 21 EDS patients (25 knees) found ACL reconstruction survival of 85.7% at a mean 50 months, 93.8% for primary versus 62.5% for revision surgery.<sup id="cite-40"><a href="#ref-40">[40]</a></sup></li>
+<li><a href="https://doi.org/10.1016/j.revmed.2025.08.002">"[Ehlers-Danlos syndromes: Diagnosis and care pathway of these complex and multisystemic diseases]."</a> Review presenting the diagnosis pathway and multidisciplinary, symptomatic, personalised care for Ehlers-Danlos syndromes, noting no specific treatment for non-vascular EDS.<sup id="cite-41"><a href="#ref-41">[41]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>July 2025</h2></summary>
+<span class="section-anchor" id="july-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1007/s12663-025-02636-8">"Efficacy of Vascular Surgical Interventions in Marfan Syndrome and Ehlers-Danlos Syndrome: A Review of Long-Term Patient Outcomes."</a> Systematic review and meta-analysis found the David procedure achieved 100% survival at 20 years and the Bentall procedure 94%, with valve-sparing techniques outperforming composite valve grafting in Marfan syndrome and EDS.<sup id="cite-42"><a href="#ref-42">[42]</a></sup></li>
+<li><a href="https://doi.org/10.1093/jscr/rjaf558">"Ehlers-Danlos syndrome and the risk of spontaneous colonic perforation: clinical insights and surgical implications."</a> Single case report of colonic perforation as the initial presentation of EDS.<sup id="cite-43"><a href="#ref-43">[43]</a></sup></li>
+<li><a href="https://doi.org/10.1016/j.ijporl.2025.112504">"Post-tonsillectomy risks in patients with Ehlers-Danlos syndrome."</a> Retrospective chart review of 60 children with EDS and 72 controls found no difference in post-tonsillectomy haemorrhage rates.<sup id="cite-44"><a href="#ref-44">[44]</a></sup></li>
+<li><a href="https://doi.org/10.1097/gox.0000000000006963">"Soft Tissue Stabilization of Midcarpal Instability in Ehlers-Danlos Patients Using a Cadaveric Tendon Graft."</a> Novel surgical technique using a cadaveric tendon graft to stabilise bilateral midcarpal instability in EDS patients.<sup id="cite-45"><a href="#ref-45">[45]</a></sup></li>
+<li><a href="https://doi.org/10.1044/2025_ajslp-25-00069">"Voice Disorders in Ehlers-Danlos Syndrome."</a> Survey of 478 people with EDS found 86.9% reported a history of voice problems, with social and work limitations in 91-97% of those with a current voice problem.<sup id="cite-46"><a href="#ref-46">[46]</a></sup></li>
+<li><a href="https://doi.org/10.3390/genes16080925">"Unveiling the Spectrum: Clinical and Molecular Insights from a Spanish Pediatric Cohort with Hypermobility Disorders and Ehlers-Danlos Syndrome."</a> Observational study of 41 Spanish children with hypermobility disorders and EDS found musculoskeletal (90.2%), cutaneous (68.3%) and psychiatric (56.1%) symptoms most frequent, with pathogenic variants confirmed in those with a known molecular cause.<sup id="cite-47"><a href="#ref-47">[47]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>June 2025</h2></summary>
+<span class="section-anchor" id="june-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1016/j.gastha.2025.100719">"Association Between Ehlers-Danlos Syndrome and Celiac Disease."</a><sup id="cite-48"><a href="#ref-48">[48]</a></sup></li>
+<li><a href="https://doi.org/10.1016/s2665-9913(25)00187-0">"Dismissed! My long diagnostic odyssey to Ehlers-Danlos syndrome."</a><sup id="cite-49"><a href="#ref-49">[49]</a></sup></li>
+<li><a href="https://doi.org/10.1016/j.oooo.2025.05.010">"Oral and maxillofacial clinical features of Ehlers-Danlos syndrome: a systematic review."</a> Systematic review compiling oral and maxillofacial features in Ehlers-Danlos syndromes found subtype-specific features, including nasal bridge depression in 80% of arthrochalasia cases and tooth agenesis in 50% of spondylodysplastic and 75% of dermatosparaxis cases.<sup id="cite-50"><a href="#ref-50">[50]</a></sup></li>
+<li><a href="https://doi.org/10.1186/s13023-025-03854-6">"Prevalence of vascular complications in Ehlers-Danlos syndrome: a systematic review and meta-analysis."</a> Meta-analysis of 12 studies found a pooled prevalence of vascular complications in Ehlers-Danlos syndrome of 30.03%, rising to 42.36% in vascular Ehlers-Danlos syndrome and 19.77% in hypermobile Ehlers-Danlos syndrome.<sup id="cite-51"><a href="#ref-51">[51]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>May 2025</h2></summary>
+<span class="section-anchor" id="may-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.3390/diagnostics15111343">"Dynamic Digital Radiography in Ehlers-Danlos Syndrome: Visualizing Diaphragm Motility Impairment and Its Influence on Clinical Management."</a> Single case report of a 40-year-old woman with Ehlers-Danlos syndrome in whom dynamic digital radiography confirmed reduced left diaphragm motility, leading to rehabilitation rather than surgical plication.<sup id="cite-52"><a href="#ref-52">[52]</a></sup></li>
+<li><a href="https://doi.org/10.5797/jnet.cr.2024-0121">"Management of Direct Internal Carotid-Cavernous Sinus Fistula in a Patient with Ehlers-Danlos Syndrome: A Case Study on Selective Transvenous Embolization Using Coils and N-Butyl-2-Cyanoacrylate."</a> Single case report of a 28-year-old woman with Ehlers-Danlos syndrome and a direct carotid-cavernous fistula treated successfully by transvenous embolization with coils and n-butyl-2-cyanoacrylate, with resolution and no procedural complications.<sup id="cite-53"><a href="#ref-53">[53]</a></sup></li>
+<li><a href="https://doi.org/10.1097/prs.0000000000012205">"Revisiting Ehlers-Danlos Syndrome as a Relative Contraindication to Elective Plastic Surgery: A Retrospective Matched Cohort Study."</a> Retrospective matched cohort of 100 patients with Ehlers-Danlos syndrome and 100 controls undergoing elective plastic surgery found complications in 25% of the Ehlers-Danlos syndrome group versus 35% of controls, with no significant difference in minor or major complications.<sup id="cite-54"><a href="#ref-54">[54]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>April 2025</h2></summary>
+<span class="section-anchor" id="april-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1038/s41433-025-03787-1">"Ocular manifestations in Ehlers-Danlos syndrome."</a> Large electronic health record study of 76,526 patients with Ehlers-Danlos syndrome found most ocular diagnoses more prevalent than in the general population, with the highest increased odds for angioid streaks and idiopathic intracranial hypertension.<sup id="cite-55"><a href="#ref-55">[55]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>March 2025</h2></summary>
+<span class="section-anchor" id="march-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.7759/cureus.81189">"Acute-on-Chronic Pancreatitis in a Patient With Ehlers-Danlos Syndrome: A Rare Association."</a> Single case report of a 32-year-old woman with Ehlers-Danlos syndrome presenting with acute-on-chronic pancreatitis after prior episodes and pseudocyst formation, suggesting tissue fragility may predispose to recurrent pancreatic inflammation.<sup id="cite-56"><a href="#ref-56">[56]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>February 2025</h2></summary>
+<span class="section-anchor" id="february-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.3389/fcvm.2025.1480363">"Case Report: A usual procedure in an unusual situation: a patient with a rare Ehlers Danlos/osteogenesis imperfecta overlap undergoing aortic valve replacement."</a> Single case report: successful aortic valve replacement in a 37-year-old woman with a rare Ehlers-Danlos/osteogenesis imperfecta overlap syndrome.<sup id="cite-57"><a href="#ref-57">[57]</a></sup></li>
+<li><a href="https://doi.org/10.3390/jcm14030941">"Bone Densitometry Parameters in Females with Ehlers-Danlos Syndrome-Does the Hypermobile Subtype Increase the Risk of Low Bone Mass in Patients with Ehlers-Danlos Syndrome?."</a> Study of 30 females with classical or hypermobile EDS, finding the hypermobile subtype did not increase the risk of low bone mass.<sup id="cite-58"><a href="#ref-58">[58]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>January 2025</h2></summary>
+<span class="section-anchor" id="january-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1016/j.arth.2025.01.018">"Outcomes of Total Joint Arthroplasty in Patients Who Have Ehlers-Danlos Syndrome: A Systematic Review and Meta-Analysis."</a> Systematic review and meta-analysis of 1,769 EDS patients undergoing total joint arthroplasty, finding increased risk of implant-related complications including revision after hip replacement.<sup id="cite-59"><a href="#ref-59">[59]</a></sup></li>
+<li><a href="https://doi.org/10.1016/j.xjon.2025.01.002">"Sex differences in patterns of cardiovascular referral in patients with Marfan, Ehlers-Danlos, and Loeys-Dietz syndromes."</a> Retrospective review of 995 patients, including 772 with EDS, finding female patients less likely than male patients to be referred to cardiovascular medicine and cardiothoracic surgery.<sup id="cite-60"><a href="#ref-60">[60]</a></sup></li>
+<li><a href="https://doi.org/10.4103/ojo.ojo_153_24">"The conundrum of post-traumatic corneal rupture in a patient with Ehlers-Danlos syndrome."</a> Single case report: post-traumatic corneal rupture in a 7-year-old with EDS, managed with cyanoacrylate glue and a bandage contact lens.<sup id="cite-61"><a href="#ref-61">[61]</a></sup></li>
+<li><a href="https://doi.org/10.17116/oftalma202514103154">"[Ocular manifestations and genetic aspects of Ehlers-Danlos syndrome]."</a> Review of ocular manifestations and genetic aspects of EDS, covering ophthalmological criteria across types and the need for molecular genetic testing.<sup id="cite-62"><a href="#ref-62">[62]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>December 2024</h2></summary>
+<span class="section-anchor" id="december-2024"></span>
+<ul>
+<li><a href="https://doi.org/10.1515/medgen-2024-2062">"Non-genetic diagnostic investigations in monogenic Ehlers-Danlos syndromes."</a> Review of non-genetic diagnostic investigations in monogenic EDS, finding some past functional and structural tests remain helpful while novel studies are still needed.<sup id="cite-63"><a href="#ref-63">[63]</a></sup></li>
+<li><a href="https://doi.org/10.1186/s13023-024-03517-y">"Patient and parent knowledge, understanding, and concerns after a new diagnosis of Ehlers Danlos syndrome."</a> Survey of 72 patient-parent dyads after a new EDS diagnosis, finding parents and patients seek information differently and want empirically supported educational materials.<sup id="cite-64"><a href="#ref-64">[64]</a></sup></li>
+<li><a href="https://doi.org/10.1016/j.mayocpiqo.2024.11.003">"The Financial Impact of Ehlers-Danlos Syndromes on Patients in the United States in 2022."</a> Survey of 884 people with EDS in the US, finding a median out-of-pocket medical cost of $13,450 and that 19% did not receive the health care they needed.<sup id="cite-65"><a href="#ref-65">[65]</a></sup></li>
+<li><a href="https://doi.org/10.1159/000542026">"Ehlers-Danlos Syndromes and Related Disorders: Diagnostic Challenges and the Need for an Interdisciplinary Patient Care in Germany."</a> Retrospective analysis of 43 adults at a Cologne EDS outpatient service, discussing diagnostic challenges and the need for interdisciplinary care in Germany.<sup id="cite-66"><a href="#ref-66">[66]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>November 2024</h2></summary>
+<span class="section-anchor" id="november-2024"></span>
+<ul>
+<li><a href="https://doi.org/10.1016/j.xrrt.2024.11.001">"Recurrent elbow instability in a patient with Ehlers-Danlos syndrome treated with soft tissue reconstruction: case report."</a><sup id="cite-67"><a href="#ref-67">[67]</a></sup></li>
+<li><a href="https://doi.org/10.3390/healthcare12232392">"Self-Perception of Physical Problems in Patients with Non-Vascular Type of Ehlers-Danlos Syndrome: A Qualitative Study."</a> Qualitative study of 24 interviews with patients with non-vascular EDS, identifying common physical symptoms and their impact on daily life, relationships, and well-being.<sup id="cite-68"><a href="#ref-68">[68]</a></sup></li>
+</ul>
+</details>
+<details class="section references" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2 class="references-heading">References</h2></summary>
+<span class="section-anchor" id="references"></span>
+<ol class="references">
+<li id="ref-1"><span class="refnum">[1]</span><a class="backlink" href="#cite-1">^</a><span class="reftext">(2026). "Expanding neurologic phenotypes in Ehlers-Danlos syndromes: a narrative review". DOI 10.3389/fneur.2026.1888481. Original article: <a href="https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1888481/full">https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1888481/full</a></span></li>
+<li id="ref-2"><span class="refnum">[2]</span><a class="backlink" href="#cite-2">^</a><span class="reftext">Zevra Therapeutics (2026). "Zevra Therapeutics Reports Third Quarter 2026 Financial Results and Corporate Update". Company announcement, not a peer-reviewed journal article. No original article link.</span></li>
+<li id="ref-3"><span class="refnum">[3]</span><a class="backlink" href="#cite-3">^</a><span class="reftext">"When Connective Tissue Becomes Neurological: A Perspective on Structural Vulnerability, Dynamic Pathology, and the Nervous System" (2026). Original article: <a href="https://mdpi.com/2075-4426/16/11/559">https://mdpi.com/2075-4426/16/11/559</a></span></li>
+<li id="ref-4"><span class="refnum">[4]</span><a class="backlink" href="#cite-4">^</a><span class="reftext">AlShtait SS (2026). "Interpreting the time course of lidocaine effectiveness in Ehlers-Danlos syndrome". DOI 10.1136/rapm-2026-108633. Original article: <a href="https://doi.org/10.1136/rapm-2026-108633">https://doi.org/10.1136/rapm-2026-108633</a></span></li>
+<li id="ref-5"><span class="refnum">[5]</span><a class="backlink" href="#cite-5">^</a><span class="reftext">Novellia (2026). "Novellia Research Finds Health Systems Typically Miss a Third of an Ehlers-Danlos Patient's Medical History, Complicating Diagnosis and Research". No original article link.</span></li>
+<li id="ref-6"><span class="refnum">[6]</span><a class="backlink" href="#cite-6">^</a><span class="reftext">Wisevoter (2026). "Researchers Link Fragile X Premutation to EDS Phenotype". No original article link.</span></li>
+<li id="ref-7"><span class="refnum">[7]</span><a class="backlink" href="#cite-7">^</a><span class="reftext">Ren R et al. (2026). "Association between Ehlers-Danlos syndrome and complex regional pain syndrome: a large nationwide claims database study". DOI 10.1136/rapm-2026-107817. Original article: <a href="https://doi.org/10.1136/rapm-2026-107817">https://doi.org/10.1136/rapm-2026-107817</a></span></li>
+<li id="ref-8"><span class="refnum">[8]</span><a class="backlink" href="#cite-8">^</a><span class="reftext">Thomas MA, Kane C, Parajuli A, Butt AL. (2026). "Ehlers-Danlos syndrome and complex regional pain syndrome: counting codes versus counting disease?". DOI 10.1136/rapm-2026-108512. PMID 42838611. Original article: <a href="https://doi.org/10.1136/rapm-2026-108512">https://doi.org/10.1136/rapm-2026-108512</a></span></li>
+<li id="ref-9"><span class="refnum">[9]</span><a class="backlink" href="#cite-9">^</a><span class="reftext">Casanova EL, Buchanan CB, Hinzman C, Johnson L, Okenimkpe T, Kellum A, Sheedy T, Gane L, Makhoul E, Hagerman R, Hagerman P. (2026). "Enrichment of an Ehlers-Danlos-like phenotype in women with the FMR1 premutation: a pilot study". DOI 10.1136/jmg-2025-111346. PMID 42562626. Original article: <a href="https://doi.org/10.1136/jmg-2025-111346">https://doi.org/10.1136/jmg-2025-111346</a></span></li>
+<li id="ref-10"><span class="refnum">[10]</span><a class="backlink" href="#cite-10">^</a><span class="reftext">Tumanova K et al. (2026). "Label-free differentiation of classical and hypermobile Ehlers-Danlos syndromes using Mueller matrix polarimetry". DOI 10.1117/1.BIOS.3.1.015002. Original article: <a href="https://doi.org/10.1117/1.BIOS.3.1.015002">https://doi.org/10.1117/1.BIOS.3.1.015002</a></span></li>
+<li id="ref-11"><span class="refnum">[11]</span><a class="backlink" href="#cite-11">^</a><span class="reftext">Amaral D et al. (2026). "Anesthesia Clinical Practice Guidelines for Ehlers-Danlos Syndrome: A Modified Delphi Survey". DOI 10.70278/aanaj/.0000001099. Original article: <a href="https://doi.org/10.70278/aanaj/.0000001099">https://doi.org/10.70278/aanaj/.0000001099</a></span></li>
+<li id="ref-12"><span class="refnum">[12]</span><a class="backlink" href="#cite-12">^</a><span class="reftext">Zulqarnain M, Irfan A. (2026). "Acupuncture-Induced Pneumothorax Following Thoracic Acupuncture in a Patient With Ehlers-Danlos Syndrome: A Case Report". DOI 10.7759/cureus.115879. PMID 42846266. Original article: <a href="https://doi.org/10.7759/cureus.115879">https://doi.org/10.7759/cureus.115879</a></span></li>
+<li id="ref-13"><span class="refnum">[13]</span><a class="backlink" href="#cite-13">^</a><span class="reftext">Kollmorgen R, Wilson H, Martin R, Young DJ, Shkoukani ZM, Zhang Y, Ellis T. (2026). "Ehlers-Danlos Patients Achieve High Satisfaction and Clinically Meaningful Outcomes After Combined Hip Arthroscopy and Periacetabular Osteotomy: A Comparative Study With Non-Ehlers-Danlos Syndrome Patients". DOI 10.1002/arj.70608. PMID 42770776. Original article: <a href="https://doi.org/10.1002/arj.70608">https://doi.org/10.1002/arj.70608</a></span></li>
+<li id="ref-14"><span class="refnum">[14]</span><a class="backlink" href="#cite-14">^</a><span class="reftext">Burton E, McGee JC, Vahil N, Wray T. (2026). "Left Ventricular Outflow Tract Obstruction From Proximal Intimo-Intimal Intussusception: A Fatal Complication of Acute Type A Aortic Dissection". DOI 10.7759/cureus.116796. PMID 42921374. Original article: <a href="https://doi.org/10.7759/cureus.116796">https://doi.org/10.7759/cureus.116796</a></span></li>
+<li id="ref-15"><span class="refnum">[15]</span><a class="backlink" href="#cite-15">^</a><span class="reftext">Hannoudi A, Mekani L, Keramane HZ, Najafali D, Janis JE, Fischer JP. (2026). "Management and Outcomes of Abdominal Wall Reconstruction in Ehlers-Danlos Syndrome: A Scoping Review". DOI 10.1016/j.jss.2026.08.048. PMID 42777436. Original article: <a href="https://doi.org/10.1016/j.jss.2026.08.048">https://doi.org/10.1016/j.jss.2026.08.048</a></span></li>
+<li id="ref-16"><span class="refnum">[16]</span><a class="backlink" href="#cite-16">^</a><span class="reftext">Stevens K, Herman M. (2026). "Refractory Gastroparesis in Ehlers-Danlos Syndrome: Failure of Pyloric-Directed Therapy Despite Normal Pyloric Physiology". DOI 10.7759/cureus.116640. PMID 42910199. Original article: <a href="https://doi.org/10.7759/cureus.116640">https://doi.org/10.7759/cureus.116640</a></span></li>
+<li id="ref-17"><span class="refnum">[17]</span><a class="backlink" href="#cite-17">^</a><span class="reftext">Banerjee RC, Ramsey ME, Buras BE, Potharaju P, Shekoohi S, Abd-Elsayed A, Kaye AD. (2026). "Emerging Clinical Concepts in Pain Management of Ehlers-Danlos Syndrome". DOI 10.1007/s11916-026-01532-1. PMID 42484708. Original article: <a href="https://doi.org/10.1007/s11916-026-01532-1">https://doi.org/10.1007/s11916-026-01532-1</a></span></li>
+<li id="ref-18"><span class="refnum">[18]</span><a class="backlink" href="#cite-18">^</a><span class="reftext">Oyediran SA, Kim Y, Novikov Z, Krause TM. (2026). "Understanding Ehlers-Danlos Syndrome: A Claims-Based Analysis of Healthcare Cost Patterns". DOI 10.36469/001c.145941. PMID 42491842. Original article: <a href="https://doi.org/10.36469/001c.145941">https://doi.org/10.36469/001c.145941</a></span></li>
+<li id="ref-19"><span class="refnum">[19]</span><a class="backlink" href="#cite-19">^</a><span class="reftext">Zhang KR, Zhang X, Xu K, Kojima J, Anderson BD, Dunaief JL, Armenti ST. (2026). "Ophthalmic Implications of Ehlers-Danlos Syndrome". DOI 10.2147/opth.s600529. PMID 42389068. Original article: <a href="https://doi.org/10.2147/opth.s600529">https://doi.org/10.2147/opth.s600529</a></span></li>
+<li id="ref-20"><span class="refnum">[20]</span><a class="backlink" href="#cite-20">^</a><span class="reftext">DeFoor MT, Dickinson N, Froom RJ, Whalen RJ, Aguirre T, Bine C, Provencher MT. (2026). "Anterior Capsular Reconstruction With Dermal Allograft Augmentation for Multidirectional Shoulder Instability". DOI 10.1002/atn2.70104. PMID 42499891. Original article: <a href="https://doi.org/10.1002/atn2.70104">https://doi.org/10.1002/atn2.70104</a></span></li>
+<li id="ref-21"><span class="refnum">[21]</span><a class="backlink" href="#cite-21">^</a><span class="reftext">Kim SB, Zhou M, Kaelber DC, Talcott KE, Singh RP. (2026). "Association between ocular manifestations and incident cardiovascular comorbidities in Ehlers Danlos Syndrome". DOI 10.1038/s41433-026-04496-z. PMID 42082613. Original article: <a href="https://doi.org/10.1038/s41433-026-04496-z">https://doi.org/10.1038/s41433-026-04496-z</a></span></li>
+<li id="ref-22"><span class="refnum">[22]</span><a class="backlink" href="#cite-22">^</a><span class="reftext">Kendrick KA, Umbreit E. (2026). "Single-port robotic nephropexy for symptomatic nephroptosis in a young female: A case report". DOI 10.1016/j.eucr.2026.103484. PMID 42221696. Original article: <a href="https://doi.org/10.1016/j.eucr.2026.103484">https://doi.org/10.1016/j.eucr.2026.103484</a></span></li>
+<li id="ref-23"><span class="refnum">[23]</span><a class="backlink" href="#cite-23">^</a><span class="reftext">Maloney MD, Prabhavalkar ON, Levin S, Lander R, Salazar BP, Mannava S. (2026). "Arthroscopic Anterior and Posterior Glenohumeral Capsular Augmentation With Gracilis Allograft". DOI 10.1002/atn2.70017. PMID 42519645. Original article: <a href="https://doi.org/10.1002/atn2.70017">https://doi.org/10.1002/atn2.70017</a></span></li>
+<li id="ref-24"><span class="refnum">[24]</span><a class="backlink" href="#cite-24">^</a><span class="reftext">Bosakhar B, Bosakhar B, Balakumar J, Balakumar J. (2026). "Lateral Circumflex Femoral Artery Pseudoaneurysm Post-Hip Arthroscopy and Periacetabular Osteotomy in Ehlers-Danlos Syndrome: A Case Report". DOI 10.2106/jbjs.cc.25.00598. PMID 42172358. Original article: <a href="https://doi.org/10.2106/jbjs.cc.25.00598">https://doi.org/10.2106/jbjs.cc.25.00598</a></span></li>
+<li id="ref-25"><span class="refnum">[25]</span><a class="backlink" href="#cite-25">^</a><span class="reftext">Doyle TA, Vershaw SL, Halverson CME. (2026). "Painful subjects: the sociogenic processing of pain in individuals with Ehlers-Danlos syndromes". DOI 10.1016/j.ssmmh.2026.100634. PMID 42433476. Original article: <a href="https://doi.org/10.1016/j.ssmmh.2026.100634">https://doi.org/10.1016/j.ssmmh.2026.100634</a></span></li>
+<li id="ref-26"><span class="refnum">[26]</span><a class="backlink" href="#cite-26">^</a><span class="reftext">Strobl J, Heil PM. (2026). "A novel variant of Ehlers-Danlos-syndrome with COL1A2 mutation". DOI 10.1111/jdv.70437. PMID 41915454. Original article: <a href="https://doi.org/10.1111/jdv.70437">https://doi.org/10.1111/jdv.70437</a></span></li>
+<li id="ref-27"><span class="refnum">[27]</span><a class="backlink" href="#cite-27">^</a><span class="reftext">Bourne KM, Thai S, Lei LY, Siddiqui T, Black B, Peltier A, Paranjape S, Shibao CA, Biaggioni I, Diedrich A, Gamboa A, Okamoto L, Sheldon RS, Raj SR. (2026). "Patients with Ehlers-Danlos syndrome experience reduced effectiveness of lidocaine local anesthetic: a randomized cross-over clinical trial". DOI 10.1136/rapm-2025-107416. PMID 41775498. Original article: <a href="https://doi.org/10.1136/rapm-2025-107416">https://doi.org/10.1136/rapm-2025-107416</a></span></li>
+<li id="ref-28"><span class="refnum">[28]</span><a class="backlink" href="#cite-28">^</a><span class="reftext">Muhammad IM, Valiyakathu MF, Yousaf M, Hussain Y, Bretherton C. (2026). "Total Joint Arthroplasty in Ehlers-Danlos Syndrome Is Associated with Increased Instability and Revision: A Systematic Review and Meta-analysis". DOI 10.1007/s43465-026-01752-y. PMID 42261432. Original article: <a href="https://doi.org/10.1007/s43465-026-01752-y">https://doi.org/10.1007/s43465-026-01752-y</a></span></li>
+<li id="ref-29"><span class="refnum">[29]</span><a class="backlink" href="#cite-29">^</a><span class="reftext">Kumskova M, Flora GD, Nayak MK, Budnik I, Jain A, Patel RB, Jha AB, Ghatge M, Chauhan N, Michael JV, McKenzie SE, Sharathkumar A, Staber JM, Lentz SR, Chauhan AK. (2026). "Platelet defects in patients and mice with Ehlers-Danlos syndrome". DOI 10.1182/blood.2025029912. PMID 41284637. Original article: <a href="https://doi.org/10.1182/blood.2025029912">https://doi.org/10.1182/blood.2025029912</a></span></li>
+<li id="ref-30"><span class="refnum">[30]</span><a class="backlink" href="#cite-30">^</a><span class="reftext">de Santana Hager M, Youssef M, Varavenkataraman G, Favre N, Carr MM. (2026). "Postoperative complications following tonsillectomy in children with Ehlers-Danlos Syndrome". DOI 10.1016/j.ijporl.2026.112719. PMID 41529609. Original article: <a href="https://doi.org/10.1016/j.ijporl.2026.112719">https://doi.org/10.1016/j.ijporl.2026.112719</a></span></li>
+<li id="ref-31"><span class="refnum">[31]</span><a class="backlink" href="#cite-31">^</a><span class="reftext">Ma Y, Bo Q, Zhang Z, van Haasterecht L, Kloen P, Rustemeyer T, Ventura L, Zhytnik L, Eekhoff EMW, Micha D, Groot ML. (2025). "Assessment of Collagen and Fibroblast Properties via Label-Free Higher Harmonic Generation Microscopy in Three-Dimensional Models of Osteogenesis Imperfecta and Ehlers-Danlos Syndrome". DOI 10.3390/ijms262411848. PMID 41465276. Original article: <a href="https://doi.org/10.3390/ijms262411848">https://doi.org/10.3390/ijms262411848</a></span></li>
+<li id="ref-32"><span class="refnum">[32]</span><a class="backlink" href="#cite-32">^</a><span class="reftext">Alauddin W, Radke PM, Janardhana N, Singh I, Sharma A, Arora S, Prajesh BR, Shree R, Shaikh Z. (2025). "Heart Rate Variability and Intrinsic Autonomic Coupling in Ehlers-Danlos Syndrome". DOI 10.7759/cureus.98693. PMID 41523445. Original article: <a href="https://doi.org/10.7759/cureus.98693">https://doi.org/10.7759/cureus.98693</a></span></li>
+<li id="ref-33"><span class="refnum">[33]</span><a class="backlink" href="#cite-33">^</a><span class="reftext">Vieira L, Eng EM, Chandrasekaran R, Esmaeili E. (2025). "Novel Use of Meniscal Allograft Arthroplasty for Basal Joint Arthritis in a Patient With Ehlers-Danlos Syndrome: A Case Report". DOI 10.7759/cureus.98522. PMID 41492623. Original article: <a href="https://doi.org/10.7759/cureus.98522">https://doi.org/10.7759/cureus.98522</a></span></li>
+<li id="ref-34"><span class="refnum">[34]</span><a class="backlink" href="#cite-34">^</a><span class="reftext">Ingle IV, Malave DFS, Bonhomme G. (2025). "Idiopathic intracranial hypertension and Ehlers-Danlos syndrome: a case series". DOI 10.1007/s00415-025-13416-2. PMID 41039169. Original article: <a href="https://doi.org/10.1007/s00415-025-13416-2">https://doi.org/10.1007/s00415-025-13416-2</a></span></li>
+<li id="ref-35"><span class="refnum">[35]</span><a class="backlink" href="#cite-35">^</a><span class="reftext">Schmidt S, Leite CBG, Franco D, Protzuk O, Sherman N, Lattermann C. (2025). "Surgical Management of Combined Patellofemoral and Proximal Tibiofibular Joint Instability in a Patient With Ehlers-Danlos Syndrome". DOI 10.1016/j.eats.2025.103902. PMID 41541353. Original article: <a href="https://doi.org/10.1016/j.eats.2025.103902">https://doi.org/10.1016/j.eats.2025.103902</a></span></li>
+<li id="ref-36"><span class="refnum">[36]</span><a class="backlink" href="#cite-36">^</a><span class="reftext">Westerman M, Kafkas A, Parry-Jones A, Strong S, Retzler C, Hallam G. (2025). "Neurobiological and neuropsychological disturbance in EDS". DOI 10.3389/fneur.2025.1648702. PMID 41245867. Original article: <a href="https://doi.org/10.3389/fneur.2025.1648702">https://doi.org/10.3389/fneur.2025.1648702</a></span></li>
+<li id="ref-37"><span class="refnum">[37]</span><a class="backlink" href="#cite-37">^</a><span class="reftext">Oelerich K, Bains K, Minchenberg SB, Deshpande V, Iturrino-Moreda J, Kulkarni S. (2025). "Evidence of Altered Enteric Nervous System Structure Associated With Severe Dysmotility in a Patient With Ehlers-Danlos Syndrome". DOI 10.14309/crj.0000000000001823. PMID 41001086. Original article: <a href="https://doi.org/10.14309/crj.0000000000001823">https://doi.org/10.14309/crj.0000000000001823</a></span></li>
+<li id="ref-38"><span class="refnum">[38]</span><a class="backlink" href="#cite-38">^</a><span class="reftext">Braß D, Tantcheva-Poór I, Stücker M. (2025). "Interventional varicose vein therapy using endoluminal laser ablation (1940 nm) in patients with Ehlers-Danlos syndromes: two case reports". DOI 10.1111/ddg.15812. PMID 40970813. Original article: <a href="https://doi.org/10.1111/ddg.15812">https://doi.org/10.1111/ddg.15812</a></span></li>
+<li id="ref-39"><span class="refnum">[39]</span><a class="backlink" href="#cite-39">^</a><span class="reftext">Prado R, Chatterjee A, Firkins S, Simons-Linares R. (2025). "Refractory Gastrojejunal Anastomosis Stenosis After TORe in a Patient with Ehlers-Danlos Syndrome". DOI 10.1007/s10620-025-09283-6. PMID 40762755. Original article: <a href="https://doi.org/10.1007/s10620-025-09283-6">https://doi.org/10.1007/s10620-025-09283-6</a></span></li>
+<li id="ref-40"><span class="refnum">[40]</span><a class="backlink" href="#cite-40">^</a><span class="reftext">Schmidt S, Leite CBG, Bumberger A, Franco D, Jacobs CA, Richardson L, Paschos N, Goertz S, Berkson E, Asnis P, Lattermann C. (2025). "Survival of anterior cruciate ligament  reconstruction in patients with Ehlers-Danlos syndrome: A comparison with anatomic risk factors in existing literature". DOI 10.1007/s00264-025-06632-y. PMID 40775375. Original article: <a href="https://doi.org/10.1007/s00264-025-06632-y">https://doi.org/10.1007/s00264-025-06632-y</a></span></li>
+<li id="ref-41"><span class="refnum">[41]</span><a class="backlink" href="#cite-41">^</a><span class="reftext">Benistan K, Guichou G. (2025). "[Ehlers-Danlos syndromes: Diagnosis and care pathway of these complex and multisystemic diseases]". DOI 10.1016/j.revmed.2025.08.002. PMID 40887396. Original article: <a href="https://doi.org/10.1016/j.revmed.2025.08.002">https://doi.org/10.1016/j.revmed.2025.08.002</a></span></li>
+<li id="ref-42"><span class="refnum">[42]</span><a class="backlink" href="#cite-42">^</a><span class="reftext">Arunvignesh KR, Ananthanarayanan V, Joseph AM, Kumar MM, Saxena A, Amberkar VS. (2025). "Efficacy of Vascular Surgical Interventions in Marfan Syndrome and Ehlers-Danlos Syndrome: A Review of Long-Term Patient Outcomes". DOI 10.1007/s12663-025-02636-8. PMID 42206126. Original article: <a href="https://doi.org/10.1007/s12663-025-02636-8">https://doi.org/10.1007/s12663-025-02636-8</a></span></li>
+<li id="ref-43"><span class="refnum">[43]</span><a class="backlink" href="#cite-43">^</a><span class="reftext">Gaspar D, Pinheiro JL, Santos A, Canhoto C, Simão R, Pereira RB, Pereira J. (2025). "Ehlers-Danlos syndrome and the risk of spontaneous colonic perforation: clinical insights and surgical implications". DOI 10.1093/jscr/rjaf558. PMID 40717702. Original article: <a href="https://doi.org/10.1093/jscr/rjaf558">https://doi.org/10.1093/jscr/rjaf558</a></span></li>
+<li id="ref-44"><span class="refnum">[44]</span><a class="backlink" href="#cite-44">^</a><span class="reftext">Jamil T, Blades C, Chan KH. (2025). "Post-tonsillectomy risks in patients with Ehlers-Danlos syndrome". DOI 10.1016/j.ijporl.2025.112504. PMID 40763612. Original article: <a href="https://doi.org/10.1016/j.ijporl.2025.112504">https://doi.org/10.1016/j.ijporl.2025.112504</a></span></li>
+<li id="ref-45"><span class="refnum">[45]</span><a class="backlink" href="#cite-45">^</a><span class="reftext">Muneer M, Bouri F, Van Royen K, Badran S, Quintero JI, Ozyurekoglu T. (2025). "Soft Tissue Stabilization of Midcarpal Instability in Ehlers-Danlos Patients Using a Cadaveric Tendon Graft". DOI 10.1097/gox.0000000000006963. PMID 40672794. Original article: <a href="https://doi.org/10.1097/gox.0000000000006963">https://doi.org/10.1097/gox.0000000000006963</a></span></li>
+<li id="ref-46"><span class="refnum">[46]</span><a class="backlink" href="#cite-46">^</a><span class="reftext">Venkatraman A, Schenck A, Thibeault SL. (2025). "Voice Disorders in Ehlers-Danlos Syndrome". DOI 10.1044/2025_ajslp-25-00069. PMID 40712590. Original article: <a href="https://doi.org/10.1044/2025_ajslp-25-00069">https://doi.org/10.1044/2025_ajslp-25-00069</a></span></li>
+<li id="ref-47"><span class="refnum">[47]</span><a class="backlink" href="#cite-47">^</a><span class="reftext">Foz Felipe D, Casas-Alba D, Sadok SH, Toral Fernández M, Vega-Hanna L, Plaza L, Vicente Villa A, Armstrong J, Guillén-Navarro E, Martínez-Monseny AF. (2025). "Unveiling the Spectrum: Clinical and Molecular Insights from a Spanish Pediatric Cohort with Hypermobility Disorders and Ehlers-Danlos Syndrome". DOI 10.3390/genes16080925. PMID 40869974. Original article: <a href="https://doi.org/10.3390/genes16080925">https://doi.org/10.3390/genes16080925</a></span></li>
+<li id="ref-48"><span class="refnum">[48]</span><a class="backlink" href="#cite-48">^</a><span class="reftext">Adjei-Frimpong NA, Delacqua F, Oldenburg R. (2025). "Association Between Ehlers-Danlos Syndrome and Celiac Disease". DOI 10.1016/j.gastha.2025.100719. PMID 40821885. Original article: <a href="https://doi.org/10.1016/j.gastha.2025.100719">https://doi.org/10.1016/j.gastha.2025.100719</a></span></li>
+<li id="ref-49"><span class="refnum">[49]</span><a class="backlink" href="#cite-49">^</a><span class="reftext">Duda J. (2025). "Dismissed! My long diagnostic odyssey to Ehlers-Danlos syndrome". DOI 10.1016/s2665-9913(25)00187-0. PMID 40587993. Original article: <a href="https://doi.org/10.1016/s2665-9913(25)00187-0">https://doi.org/10.1016/s2665-9913(25)00187-0</a></span></li>
+<li id="ref-50"><span class="refnum">[50]</span><a class="backlink" href="#cite-50">^</a><span class="reftext">Antunes D, Nicot R, Bovis M, Ferri J. (2025). "Oral and maxillofacial clinical features of Ehlers-Danlos syndrome: a systematic review". DOI 10.1016/j.oooo.2025.05.010. PMID 40615270. Original article: <a href="https://doi.org/10.1016/j.oooo.2025.05.010">https://doi.org/10.1016/j.oooo.2025.05.010</a></span></li>
+<li id="ref-51"><span class="refnum">[51]</span><a class="backlink" href="#cite-51">^</a><span class="reftext">Awad AA, Yappalparvi A, Khatib MN, R R, Kaur M, Srivastava M, Barwal A, Prasad GVS, Rajput P, Syed R, Sharma G, Prasoon A, Shabil M, Punia A, Jagga M, Mehta R, Sah S, Satapathy P, Gaidhane AM, Mawejje E, Bushi G. (2025). "Prevalence of vascular complications in Ehlers-Danlos syndrome: a systematic review and meta-analysis". DOI 10.1186/s13023-025-03854-6. PMID 40542421. Original article: <a href="https://doi.org/10.1186/s13023-025-03854-6">https://doi.org/10.1186/s13023-025-03854-6</a></span></li>
+<li id="ref-52"><span class="refnum">[52]</span><a class="backlink" href="#cite-52">^</a><span class="reftext">Calabrò E, Cè M, Rabaiotti FL, Macrì L, Cellina M. (2025). "Dynamic Digital Radiography in Ehlers-Danlos Syndrome: Visualizing Diaphragm Motility Impairment and Its Influence on Clinical Management". DOI 10.3390/diagnostics15111343. PMID 40506915. Original article: <a href="https://doi.org/10.3390/diagnostics15111343">https://doi.org/10.3390/diagnostics15111343</a></span></li>
+<li id="ref-53"><span class="refnum">[53]</span><a class="backlink" href="#cite-53">^</a><span class="reftext">Hirohashi A, Goto S, Imaoka E, Nishihori M, Izumi T, Muraoka S, Mizutani N, Ito S, Saito R. (2025). "Management of Direct Internal Carotid-Cavernous Sinus Fistula in a Patient with Ehlers-Danlos Syndrome: A Case Study on Selective Transvenous Embolization Using Coils and N-Butyl-2-Cyanoacrylate". DOI 10.5797/jnet.cr.2024-0121. PMID 40352972. Original article: <a href="https://doi.org/10.5797/jnet.cr.2024-0121">https://doi.org/10.5797/jnet.cr.2024-0121</a></span></li>
+<li id="ref-54"><span class="refnum">[54]</span><a class="backlink" href="#cite-54">^</a><span class="reftext">Fodor R, Marlar R, Ku Y, Al-Malak M, Jensen K, Lammers J, Khalaf R, Meyers A, Rampazzo A, Bassiri Gharb B. (2025). "Revisiting Ehlers-Danlos Syndrome as a Relative Contraindication to Elective Plastic Surgery: A Retrospective Matched Cohort Study". DOI 10.1097/prs.0000000000012205. PMID 40366279. Original article: <a href="https://doi.org/10.1097/prs.0000000000012205">https://doi.org/10.1097/prs.0000000000012205</a></span></li>
+<li id="ref-55"><span class="refnum">[55]</span><a class="backlink" href="#cite-55">^</a><span class="reftext">Kim SB, Shaia JK, Kaelber DC, Singh RP, Talcott KE. (2025). "Ocular manifestations in Ehlers-Danlos syndrome". DOI 10.1038/s41433-025-03787-1. PMID 40211016. Original article: <a href="https://doi.org/10.1038/s41433-025-03787-1">https://doi.org/10.1038/s41433-025-03787-1</a></span></li>
+<li id="ref-56"><span class="refnum">[56]</span><a class="backlink" href="#cite-56">^</a><span class="reftext">Nguyen K, Ladel L, Joseph R, Shafique S. (2025). "Acute-on-Chronic Pancreatitis in a Patient With Ehlers-Danlos Syndrome: A Rare Association". DOI 10.7759/cureus.81189. PMID 40276416. Original article: <a href="https://doi.org/10.7759/cureus.81189">https://doi.org/10.7759/cureus.81189</a></span></li>
+<li id="ref-57"><span class="refnum">[57]</span><a class="backlink" href="#cite-57">^</a><span class="reftext">Nunez-Ordonez N, Amado-Olivares AF, Jimenez-Ordonez AF, Obando C, Chalela T, Senosiain J, Sandoval N, Camacho-Mackenzie J, Villa-Hincapié C. (2025). "Case Report: A usual procedure in an unusual situation: a patient with a rare Ehlers Danlos/osteogenesis imperfecta overlap undergoing aortic valve replacement". DOI 10.3389/fcvm.2025.1480363. PMID 40066355. Original article: <a href="https://doi.org/10.3389/fcvm.2025.1480363">https://doi.org/10.3389/fcvm.2025.1480363</a></span></li>
+<li id="ref-58"><span class="refnum">[58]</span><a class="backlink" href="#cite-58">^</a><span class="reftext">Kałuża B, Rychlik I, Domański J, Żuk-Łapan A, Babula E, Poprawa I, Podstawka J, Kowalów E, Franek E. (2025). "Bone Densitometry Parameters in Females with Ehlers-Danlos Syndrome-Does the Hypermobile Subtype Increase the Risk of Low Bone Mass in Patients with Ehlers-Danlos Syndrome?". DOI 10.3390/jcm14030941. PMID 39941612. Original article: <a href="https://doi.org/10.3390/jcm14030941">https://doi.org/10.3390/jcm14030941</a></span></li>
+<li id="ref-59"><span class="refnum">[59]</span><a class="backlink" href="#cite-59">^</a><span class="reftext">Subramanian T, Uzzo RN, Lama J, Mazzucco M, Ortiz S, Gausden EB. (2025). "Outcomes of Total Joint Arthroplasty in Patients Who Have Ehlers-Danlos Syndrome: A Systematic Review and Meta-Analysis". DOI 10.1016/j.arth.2025.01.018. PMID 39842525. Original article: <a href="https://doi.org/10.1016/j.arth.2025.01.018">https://doi.org/10.1016/j.arth.2025.01.018</a></span></li>
+<li id="ref-60"><span class="refnum">[60]</span><a class="backlink" href="#cite-60">^</a><span class="reftext">Waldron C, Nasir A, Wang K, Chou A, Erez E, Vallabhajosyula P, Assi R. (2025). "Sex differences in patterns of cardiovascular referral in patients with Marfan, Ehlers-Danlos, and Loeys-Dietz syndromes". DOI 10.1016/j.xjon.2025.01.002. PMID 40309713. Original article: <a href="https://doi.org/10.1016/j.xjon.2025.01.002">https://doi.org/10.1016/j.xjon.2025.01.002</a></span></li>
+<li id="ref-61"><span class="refnum">[61]</span><a class="backlink" href="#cite-61">^</a><span class="reftext">Jain P, Gupta I, Hariani A, Reddy G. (2025). "The conundrum of post-traumatic corneal rupture in a patient with Ehlers-Danlos syndrome". DOI 10.4103/ojo.ojo_153_24. PMID 40124461. Original article: <a href="https://doi.org/10.4103/ojo.ojo_153_24">https://doi.org/10.4103/ojo.ojo_153_24</a></span></li>
+<li id="ref-62"><span class="refnum">[62]</span><a class="backlink" href="#cite-62">^</a><span class="reftext">Reznikova LV, Degtyarevskaya TY, Kuchminskaya MB, Samburova NV, Aslamazova AE. (2025). "[Ocular manifestations and genetic aspects of Ehlers-Danlos syndrome]". DOI 10.17116/oftalma202514103154. PMID 40591385. Original article: <a href="https://doi.org/10.17116/oftalma202514103154">https://doi.org/10.17116/oftalma202514103154</a></span></li>
+<li id="ref-63"><span class="refnum">[63]</span><a class="backlink" href="#cite-63">^</a><span class="reftext">van Dijk FS, Angwin C, Ghali N, Zschocke J, Wagner B. (2024). "Non-genetic diagnostic investigations in monogenic Ehlers-Danlos syndromes". DOI 10.1515/medgen-2024-2062. PMID 39629472. Original article: <a href="https://doi.org/10.1515/medgen-2024-2062">https://doi.org/10.1515/medgen-2024-2062</a></span></li>
+<li id="ref-64"><span class="refnum">[64]</span><a class="backlink" href="#cite-64">^</a><span class="reftext">Jones JT, Black LL, Black WR. (2024). "Patient and parent knowledge, understanding, and concerns after a new diagnosis of Ehlers Danlos syndrome". DOI 10.1186/s13023-024-03517-y. PMID 39736684. Original article: <a href="https://doi.org/10.1186/s13023-024-03517-y">https://doi.org/10.1186/s13023-024-03517-y</a></span></li>
+<li id="ref-65"><span class="refnum">[65]</span><a class="backlink" href="#cite-65">^</a><span class="reftext">Schubart JR, Schaefer EW, Mills SE, Knight DRT, Shen C, Francomano CA. (2024). "The Financial Impact of Ehlers-Danlos Syndromes on Patients in the United States in 2022". DOI 10.1016/j.mayocpiqo.2024.11.003. PMID 39790860. Original article: <a href="https://doi.org/10.1016/j.mayocpiqo.2024.11.003">https://doi.org/10.1016/j.mayocpiqo.2024.11.003</a></span></li>
+<li id="ref-66"><span class="refnum">[66]</span><a class="backlink" href="#cite-66">^</a><span class="reftext">Kernich N, Peters F, Schreml J, Semler O, Koch M, Schönau E, Huntgeburth M, Eysel P, Krieg T, von Stebut-Borschitz E, Tantcheva-Poór I. (2024). "Ehlers-Danlos Syndromes and Related Disorders: Diagnostic Challenges and the Need for an Interdisciplinary Patient Care in Germany". DOI 10.1159/000542026. PMID 39657610. Original article: <a href="https://doi.org/10.1159/000542026">https://doi.org/10.1159/000542026</a></span></li>
+<li id="ref-67"><span class="refnum">[67]</span><a class="backlink" href="#cite-67">^</a><span class="reftext">Rodà D, Martinelli F, Celli A, Celli L. (2024). "Recurrent elbow instability in a patient with Ehlers-Danlos syndrome treated with soft tissue reconstruction: case report". DOI 10.1016/j.xrrt.2024.11.001. PMID 40321852. Original article: <a href="https://doi.org/10.1016/j.xrrt.2024.11.001">https://doi.org/10.1016/j.xrrt.2024.11.001</a></span></li>
+<li id="ref-68"><span class="refnum">[68]</span><a class="backlink" href="#cite-68">^</a><span class="reftext">Palomo-Toucedo IC, Reina-Bueno M, Munuera-Martínez PV, Vázquez-Bautista MDC, Domínguez-Maldonado G, Leon-Larios F. (2024). "Self-Perception of Physical Problems in Patients with Non-Vascular Type of Ehlers-Danlos Syndrome: A Qualitative Study". DOI 10.3390/healthcare12232392. PMID 39685014. Original article: <a href="https://doi.org/10.3390/healthcare12232392">https://doi.org/10.3390/healthcare12232392</a></span></li>
+</ol>
+</details>
+</main>
+<footer class="site">
+<p class="last-edited"><span class="clock" aria-hidden="true">🕐</span> <strong>Last updated 29 November 2026</strong></p>
+<p>This page is a mirror of the research pages on the home wiki.</p>
+<p><a href="condition-general-eds.html">Standard version</a></p>
+</footer>
+</body>
+</html>
