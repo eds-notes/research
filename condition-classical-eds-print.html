@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical EDS — EDS research (printable)</title>
+<style>
+:root{--fs-body:16px;--lh-body:26px;--fs-title:32px;--lh-title:40px;--fs-h1:26px;--lh-h1:32px;--fs-h2:22px;--lh-h2:28px;--fs-h4:17px;--lh-h4:22px;--fs-ref:14px;--lh-ref:20px;--fs-refnum:13px;--fs-sup:12px;--fs-notice:15px;--lh-notice:20px;--fs-toc:15px;--lh-toc:22px;--fs-toc-title:15px;--fs-footer:13px;--lh-footer:19px}
+html.text-small{--fs-body:14px;--lh-body:23px;--fs-title:28px;--lh-title:35px;--fs-h1:23px;--lh-h1:29px;--fs-h2:20px;--lh-h2:26px;--fs-h4:16px;--lh-h4:21px;--fs-ref:13px;--lh-ref:19px;--fs-refnum:12px;--fs-sup:11px;--fs-notice:14px;--lh-notice:19px;--fs-toc:14px;--lh-toc:22px;--fs-toc-title:14px;--fs-footer:12px;--lh-footer:18px}
+html.text-large{--fs-body:18px;--lh-body:29px;--fs-title:36px;--lh-title:45px;--fs-h1:29px;--lh-h1:36px;--fs-h2:24px;--lh-h2:30px;--fs-h4:19px;--lh-h4:24px;--fs-ref:15px;--lh-ref:22px;--fs-refnum:14px;--fs-sup:13px;--fs-notice:16px;--lh-notice:22px;--fs-toc:16px;--lh-toc:24px;--fs-toc-title:16px;--fs-footer:14px;--lh-footer:20px}
+html.text-xl{--fs-body:20px;--lh-body:32px;--fs-title:40px;--lh-title:50px;--fs-h1:32px;--lh-h1:40px;--fs-h2:26px;--lh-h2:33px;--fs-h4:20px;--lh-h4:26px;--fs-ref:16px;--lh-ref:24px;--fs-refnum:15px;--fs-sup:14px;--fs-notice:17px;--lh-notice:23px;--fs-toc:17px;--lh-toc:26px;--fs-toc-title:17px;--fs-footer:14px;--lh-footer:20px}
+html.text-huge{--fs-body:24px;--lh-body:39px;--fs-title:48px;--lh-title:60px;--fs-h1:39px;--lh-h1:48px;--fs-h2:33px;--lh-h2:42px;--fs-h4:26px;--lh-h4:33px;--fs-ref:21px;--lh-ref:30px;--fs-refnum:20px;--fs-sup:18px;--fs-notice:23px;--lh-notice:30px;--fs-toc:23px;--lh-toc:33px;--fs-toc-title:23px;--fs-footer:20px;--lh-footer:29px}
+body{font-family:system-ui,sans-serif;font-size:var(--fs-body);line-height:var(--lh-body);color:#202122;background:#fff;margin:0 auto;padding:0 16px 32px;max-width:720px}
+header.site{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f8f9fa;margin:0 calc(50% - 50vw);padding:12px calc(50vw - 50%)}
+header.site nav{font-family:system-ui,sans-serif;font-size:14px;line-height:22px}
+header.site nav a{display:inline-block;padding:12px 6px;margin-right:6px}
+header.site nav a[aria-current="page"]{font-weight:bold;text-decoration:none;color:#202122}
+.text-size-control{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:system-ui,sans-serif;font-size:14px;line-height:22px;flex:none}
+.text-size-control label{flex:none}
+.text-size-control select{font:inherit;padding:6px 4px;border:1px solid #72777d;background:#fff;color:#202122}
+@media (max-width:719px){.text-size-control label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+a{color:#3366cc;text-decoration:none}
+a:visited{color:#795cb2}
+a:hover,a:focus{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:2px solid #3366cc;outline-offset:1px}
+h1{font-family:"Linux Libertine",Georgia,Times,serif;font-size:var(--fs-title);line-height:var(--lh-title);font-weight:normal;margin:12px 0 16px}
+h2{font-family:"Linux Libertine",Georgia,Times,serif;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:normal;border-bottom:1px solid #c8ccd1;margin:14px 0 8px;padding-bottom:10px}
+h2.references-heading{font-size:var(--fs-h2);line-height:var(--lh-h2);border-bottom:none;border-top:1px solid #c8ccd1;padding-top:12px;margin-top:24px}
+h3{font-family:"Linux Libertine",Georgia,Times,serif;font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:normal;border-bottom:1px solid #c8ccd1;margin:14px 0 8px;padding-bottom:10px}
+h4{font-family:"Linux Libertine",Georgia,Times,serif;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:normal}
+p.notice{font-family:system-ui,sans-serif;font-size:var(--fs-notice);line-height:var(--lh-notice);background:#f8f9fa;border:1px solid #a2a9b1;border-left:10px solid #3366cc;padding:4px 8px;display:flex;align-items:center;gap:8px}
+p.notice .notice-icon{flex:none;width:40px;height:40px}
+ul{padding-left:14px;margin:0 0 12px}
+sup{font-size:var(--fs-sup)}
+li{margin-bottom:0;padding:2px 0;overflow-wrap:break-word}
+p{margin:0 0 12px;overflow-wrap:break-word}
+details.section summary{list-style:none;cursor:pointer;display:flex;align-items:center;border-bottom:1px solid #c8ccd1;padding:14px 0 10px;margin-bottom:8px}
+details.section summary::-webkit-details-marker{display:none}
+details.section summary::marker{content:""}
+details.section summary .chevron{font-size:14px;color:#54595d;padding-right:8px;flex:none}
+details.section summary .chevron::before{content:"▴"}
+details.section:not([open]) summary .chevron::before{content:"▾"}
+details.section summary h2,details.section summary h3{flex:1;margin:0;padding-bottom:0;border-bottom:none}
+details.section summary h2.references-heading{border-top:none;margin-top:0;padding-top:0}
+details.section.subsection{margin-left:2em}
+.section-anchor{display:block;scroll-margin-top:72px}
+details.contents{font-family:system-ui,sans-serif;margin:12px 0;border:1px solid #aaa;background:#f8f9fa;padding:7px;display:table;max-width:100%;box-sizing:border-box;font-size:95%}
+details.contents summary{font-size:var(--fs-toc-title);line-height:var(--lh-toc);font-weight:bold;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;padding:11px 0}
+details.contents summary::-webkit-details-marker{display:none}
+details.contents summary::marker{content:""}
+details.contents summary .chevron{font-size:14px;color:#54595d;padding-right:8px;flex:none}
+details.contents summary .chevron::before{content:"▴"}
+details.contents:not([open]) summary .chevron::before{content:"▾"}
+details.contents summary h2{display:inline;font-family:system-ui,sans-serif;font-size:var(--fs-toc-title);line-height:var(--lh-toc);font-weight:bold;border-bottom:none;margin:0;padding:0}
+details.contents summary .toctoggle{font-size:12px;line-height:var(--lh-toc);font-weight:normal;margin-left:4px}
+details.contents summary .toctoggle::before{content:"[hide]"}
+details.contents:not([open]) summary .toctoggle::before{content:"[show]"}
+details.contents ul{list-style:none;margin:4px 0;padding:0}
+details.contents ul ul{margin:0 0 0 2em;padding:0}
+details.contents li{margin-bottom:0;padding:2px 0}
+details.contents li a{display:block;padding:11px 0;font-family:system-ui,sans-serif;font-size:var(--fs-toc);line-height:var(--lh-toc)}
+details.contents .tocnumber,details.contents .toctext,details.contents .toccount{display:table-cell;text-decoration:inherit}
+details.contents .tocnumber{padding-right:0.5em;color:#000}
+details.contents .toccount{padding-left:0.5em;color:#202122;text-decoration:none}
+details.contents details.tocmonth summary{justify-content:flex-start;padding:0;font-weight:normal}
+details.contents details.tocmonth summary::-webkit-details-marker{display:none}
+details.contents details.tocmonth summary::marker{content:""}
+details.contents details.tocmonth summary .chevron{padding:11px 8px 11px 0}
+details.contents details.tocmonth summary .chevron::before{content:"▾"}
+details.contents details.tocmonth[open] summary .chevron::before{content:"▴"}
+details.contents details.tocmonth summary a{flex:1}
+footer.site{font-family:system-ui,sans-serif;font-size:var(--fs-footer);line-height:var(--lh-footer);margin-top:24px;color:#54595d}
+footer.site .last-edited{background:#eaecf0;margin:0 calc(50% - 50vw);padding:12px calc(50vw - 50%);font-size:var(--fs-footer);line-height:var(--lh-footer);font-weight:bold;color:#202122}
+footer.site .last-edited .clock{font-size:16px;font-weight:normal}
+ol.references{font-size:var(--fs-ref);line-height:var(--lh-ref);list-style:none;padding-left:0}
+ol.references li{display:flex;overflow-wrap:break-word;padding:4px 0}
+ol.references .refnum{flex:none;color:#3366cc;font-size:var(--fs-refnum);line-height:var(--lh-ref);padding-right:8px}
+ol.references .backlink{flex:none;padding-right:8px}
+ol.references .reftext{flex:1;min-width:0}
+.bug-overlay{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;padding:24px 12px;z-index:10;overflow-y:auto}
+.bug-overlay:target{display:flex}
+.bug-box{background:#fff;max-width:480px;width:100%;padding:16px;border:1px solid #a2a9b1;font-family:system-ui,sans-serif;font-size:var(--fs-body);line-height:var(--lh-body);max-height:90vh;overflow-y:auto}
+.bug-box label{display:block;margin:10px 0 4px;font-weight:bold}
+.bug-box input,.bug-box textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px;border:1px solid #72777d}
+.bug-box textarea{min-height:120px}
+.bug-box button{font:inherit;font-size:var(--fs-notice);padding:12px 10px;margin:12px 8px 0 0;border:1px solid #3366cc;color:#3366cc;background:#fff}
+.bug-box .gotcha{display:none}
+.back-to-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;width:44px;height:44px;border-radius:50%;background:#3366cc;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s;visibility:hidden}
+.back-to-top.is-visible{display:flex;opacity:.92;visibility:visible;transform:translateY(0)}
+.back-to-top:hover,.back-to-top:focus-visible{opacity:1}
+.back-to-top svg{flex:none}
+@media (min-width:720px){.back-to-top{right:24px;bottom:24px}}
+@media (prefers-reduced-motion: reduce){.back-to-top{transition:none}}
+@media (prefers-color-scheme: dark){body{background:#202122;color:#eaecf0}a{color:#88a3e8}a:visited{color:#88a3e8}h1,h2,h3,h4{color:#f8f9fa}header.site{background:#101418}header.site nav a[aria-current="page"]{color:#eaecf0}details.contents{background:#101418}details.contents li a{color:#eaecf0}details.contents .tocnumber{color:#eaecf0}details.contents .toccount{color:#eaecf0}ol.references{color:#eaecf0}ol.references .refnum{color:#88a3e8}p.notice{background:#101418;color:#eaecf0}footer.site{color:#eaecf0}footer.site .last-edited{background:#101418;color:#eaecf0}details.section summary .chevron,details.contents summary .chevron{color:#eaecf0}.bug-box{background:#202122;color:#eaecf0}.bug-box input,.bug-box textarea{background:#202122;color:#eaecf0}.bug-box button{border-color:#88a3e8;color:#88a3e8;background:#202122}.text-size-control select{background:#202122;color:#eaecf0}.back-to-top{background:#88a3e8;color:#202122}}
+@media print{header.site{display:none}.bug-overlay{display:none!important}a{text-decoration:underline}}
+@media print{.back-to-top{display:none!important}}
+</style>
+<script>(function(){try{var v=localStorage.getItem("eds-text-size");if(v==="small"||v==="large"||v==="xl"||v==="huge"){document.documentElement.classList.add("text-"+v);}}catch(e){}})();document.addEventListener("DOMContentLoaded",function(){var s=document.getElementById("text-size");if(s){try{var v=localStorage.getItem("eds-text-size");if(v)s.value=v;}catch(e){}s.addEventListener("change",function(){var v=s.value;var h=document.documentElement;h.classList.remove("text-small","text-large","text-xl","text-huge");if(v!=="standard")h.classList.add("text-"+v);try{localStorage.setItem("eds-text-size",v);}catch(e){}});}var b=document.querySelector(".back-to-top");var t=document.getElementById("top");if(b){var show=function(){if(window.scrollY>window.innerHeight){b.classList.add("is-visible")}else{b.classList.remove("is-visible")}};window.addEventListener("scroll",show,{passive:true});window.addEventListener("resize",show);show();b.addEventListener("click",function(e){e.preventDefault();var reduce=false;try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(err){}window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});if(t){try{t.focus({preventScroll:true})}catch(err){}}});}});</script>
+</head>
+<body>
+<main>
+<h1>Classical EDS</h1>
+<p class="notice"><svg class="notice-icon" aria-hidden="true" viewBox="0 0 62 62" width="40" height="40"><defs><radialGradient id="notice-shadow"><stop offset="0" stop-color="silver"/><stop offset=".88" stop-color="silver"/><stop offset="1" stop-color="silver" stop-opacity="0"/></radialGradient><linearGradient id="notice-blue" x1="42.986" x2="22.014" y1="7.013" y2="51.987" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9ecefe"/><stop offset="1" stop-color="#1388ee"/></linearGradient><linearGradient id="notice-edge" x1="54.51" x2="9.547" y1="41.179" y2="16.249" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1976d9"/><stop offset="1" stop-color="#3e73d3"/></linearGradient></defs><circle cx="32.5" cy="29.5" r="26.5" fill="url(#notice-shadow)" transform="matrix(1.0648 0 0 1.06482 -2.1 1.086)"/><circle cx="31" cy="31" r="25.8" fill="url(#notice-blue)" stroke="url(#notice-edge)" stroke-width="2"/><path fill="#fff" d="M23 25h12v19h4v4H23v-4h4V28h-4v-3z"/><circle cx="31" cy="17" r="4" fill="#fff"/><path fill="#fff" d="M54.02 40.251a24.823 24.824 0 1 1 .181-.463" opacity=".08"/></svg><span>This is research information only, not medical advice.</span></p>
+<p>Every entry here is research about Ehlers-Danlos syndrome (EDS), or about a related condition as it relates to EDS. This is research information only, not medical advice.</p>
+<p><a href="index.html">Ehlers-Danlos syndrome research</a> is the index of years. This page lists every article in this subcategory across all years, newest first.</p>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>November 2026</h2></summary>
+<span class="section-anchor" id="november-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1017/s1047951126124809">"Early-onset severe dilated cardiomyopathy in a child with COL5A1 and ABCC9 variants: a possible complex genetic contribution."</a> Single case report.<sup id="cite-1"><a href="#ref-1">[1]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>September 2026</h2></summary>
+<span class="section-anchor" id="september-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.3390/ijms27177952">"Clinical Variability of Classical Ehlers-Danlos Syndrome: A Family with Rare COL5A1 Variant and Case-Based Review."</a> Case report of classical EDS segregating across three generations of one family with a rare COL5A1 variant, illustrating clinical variability.<sup id="cite-2"><a href="#ref-2">[2]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>August 2026</h2></summary>
+<span class="section-anchor" id="august-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1016/j.cca.2026.121279">"Effect of the unreported COL5A2 variant c.2499 + 4_2499 + 5insTAA on RNA splicing: Insights from minigene assays."</a> Minigene assays confirmed a novel COL5A2 intronic variant disrupts RNA splicing in a family with classical EDS.<sup id="cite-3"><a href="#ref-3">[3]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>July 2026</h2></summary>
+<span class="section-anchor" id="july-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1093/jbmr/zjag110">"Bone phenotype in a mouse model of Classical Ehlers Danlos syndrome with Col5a1 haploinsufficiency."</a> Col5a1 haploinsufficient mice showed no significant bone phenotype at 8 weeks or 6 months, suggesting heterozygote COL5A1 loss may not raise fracture risk through a primary bone abnormality.<sup id="cite-4"><a href="#ref-4">[4]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>June 2026</h2></summary>
+<span class="section-anchor" id="june-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.7759/cureus.110138">"Intracerebral Hemorrhage in a Middle-Aged Male With Classical Ehlers-Danlos Syndrome in the Absence of Macrovascular Lesions: A Case Report."</a> Single case report of intracerebral hemorrhage in a 39-year-old man with classical EDS despite no identifiable macrovascular lesion.<sup id="cite-5"><a href="#ref-5">[5]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>May 2026</h2></summary>
+<span class="section-anchor" id="may-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1002/cbic.70368">"Assessment of DNA Variations From Two In Vivo Skeletal Muscle Disorder Mouse Models Using Complementary Square-Wave Voltammetry and LC-MS/MS Analysis."</a> Mouse-model study found significant DNA alterations in col5a1 heterozygous EDS-model muscle compared with wild type, alongside changes in a Duchenne muscular dystrophy model.<sup id="cite-6"><a href="#ref-6">[6]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>April 2026</h2></summary>
+<span class="section-anchor" id="april-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1016/j.jdcr.2026.04.006">"Successful treatment of vacuum sealing drainage combined with super tension-relieving suture for nonhealing wound of a patient with classical Ehlers-Danlos syndrome."</a><sup id="cite-7"><a href="#ref-7">[7]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>March 2026</h2></summary>
+<span class="section-anchor" id="march-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1016/j.radcr.2026.02.074">"Bilateral optic neuritis and multiple nerve sheath tumors in a patient with genetically characterized Ehlers-Danlos syndrome: A rare co-occurrence."</a> Single case report of bilateral optic neuritis and multiple nerve sheath tumors in a woman with classical-like EDS, described as a rare co-occurrence rather than a syndromic association.<sup id="cite-8"><a href="#ref-8">[8]</a></sup></li>
+<li><a href="https://doi.org/10.1038/s41598-026-46346-8">"A novel deep intronic COL5A1 variant in an Ehlers-Danlos syndrome family: functional characterization by minigene assay."</a> A deep intronic COL5A1 variant in a Chinese family with classic EDS was shown by minigene assay to disrupt splicing and produce a truncated protein.<sup id="cite-9"><a href="#ref-9">[9]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>February 2026</h2></summary>
+<span class="section-anchor" id="february-2026"></span>
+<ul>
+<li><a href="https://doi.org/10.1002/jor.70164">"Developmental, but not Homeostatic, Collagen V Expression Regulates Mature Murine Supraspinatus Tendon Structure, Function, and Gene Expression."</a> In mice, developmental but not homeostatic loss of collagen V altered mature supraspinatus tendon structure, mechanics and gene expression.<sup id="cite-10"><a href="#ref-10">[10]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>November 2025</h2></summary>
+<span class="section-anchor" id="november-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1155/crig/5233998">"Diaphragmatic Hernia in a Newborn With COL1A1-Associated Classical Ehlers-Danlos Syndrome."</a> Single case report of a newborn with COL1A1-associated classical EDS who presented with a diaphragmatic hernia, repaired on day 3 of life.<sup id="cite-11"><a href="#ref-11">[11]</a></sup></li>
+<li><a href="https://doi.org/10.3389/fgene.2025.1689587">"Functional analysis of a novel variant in the COL5A1 gene in a Polish patient with the classical type of Ehlers-Danlos syndrome."</a> Functional analysis of a novel de novo COL5A1 variant in a 9-year-old girl with classical EDS, predicted to produce a truncated type V collagen protein.<sup id="cite-12"><a href="#ref-12">[12]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>September 2025</h2></summary>
+<span class="section-anchor" id="september-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1097/gox.0000000000007120">"Complex Wound Reconstruction in a Patient With Ehlers-Danlos Syndrome."</a> Single case report of a 53-year-old man with classical EDS whose complex knee wound healed successfully with a split-thickness skin graft plus the Recell device.<sup id="cite-13"><a href="#ref-13">[13]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>August 2025</h2></summary>
+<span class="section-anchor" id="august-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1002/jor.70054">"Collagen V Influences Homeostatic Maintenance of Patellar Tendon Failure Properties in Mature Female Mice."</a> Building on earlier work in which reduced collagen V recapitulated classic EDS tendon complications, inducible Col5a1 knockdown in mature mice altered matrix remodelling and fibril diameters and reduced patellar tendon failure properties.<sup id="cite-14"><a href="#ref-14">[14]</a></sup></li>
+</ul>
+</details>
+<details class="section" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2>January 2025</h2></summary>
+<span class="section-anchor" id="january-2025"></span>
+<ul>
+<li><a href="https://doi.org/10.1136/bcr-2024-260109">"Rare vascular complications in classical Ehlers-Danlos syndromes."</a> Single case report: rare vascular complications, including recurrent haemopneumothorax, aortic dissection, and mesenteric haemorrhage, in an elderly patient with classical EDS.<sup id="cite-15"><a href="#ref-15">[15]</a></sup></li>
+</ul>
+</details>
+<details class="section references" open>
+<summary><span class="chevron" aria-hidden="true"></span><h2 class="references-heading">References</h2></summary>
+<span class="section-anchor" id="references"></span>
+<ol class="references">
+<li id="ref-1"><span class="refnum">[1]</span><a class="backlink" href="#cite-1">^</a><span class="reftext">"Early-onset severe dilated cardiomyopathy in a child with COL5A1 and ABCC9 variants: a possible complex genetic contribution" (2026). DOI 10.1017/s1047951126124809. Original article: <a href="https://doi.org/10.1017/s1047951126124809">https://doi.org/10.1017/s1047951126124809</a></span></li>
+<li id="ref-2"><span class="refnum">[2]</span><a class="backlink" href="#cite-2">^</a><span class="reftext">Akhiiarova KE, Loginova EN, Kildiyarova RR, Khusainova RI, Tyurin AV. (2026). "Clinical Variability of Classical Ehlers-Danlos Syndrome: A Family with Rare COL5A1 Variant and Case-Based Review". DOI 10.3390/ijms27177952. PMID 42737849. Original article: <a href="https://doi.org/10.3390/ijms27177952">https://doi.org/10.3390/ijms27177952</a></span></li>
+<li id="ref-3"><span class="refnum">[3]</span><a class="backlink" href="#cite-3">^</a><span class="reftext">Zhao Z, Tang L, Zhu J, Zhou B, Tian X, Wang Y, Liu F, Pan H, Hui L, Zhang C. (2026). "Effect of the unreported COL5A2 variant c.2499 + 4_2499 + 5insTAA on RNA splicing: Insights from minigene assays". DOI 10.1016/j.cca.2026.121279. PMID 42594983. Original article: <a href="https://doi.org/10.1016/j.cca.2026.121279">https://doi.org/10.1016/j.cca.2026.121279</a></span></li>
+<li id="ref-4"><span class="refnum">[4]</span><a class="backlink" href="#cite-4">^</a><span class="reftext">Machol K, Ambrose CG, Meyers DN, Fratzl-Zelman N, Blouin S, Hartmann MA, Polak U, Ibrahim B, Crosby D, Ruiz OE, Lee BH. (2026). "Bone phenotype in a mouse model of Classical Ehlers Danlos syndrome with Col5a1 haploinsufficiency". DOI 10.1093/jbmr/zjag110. PMID 42436635. Original article: <a href="https://doi.org/10.1093/jbmr/zjag110">https://doi.org/10.1093/jbmr/zjag110</a></span></li>
+<li id="ref-5"><span class="refnum">[5]</span><a class="backlink" href="#cite-5">^</a><span class="reftext">Daghreeri SA, Laftal AA, Al Hunaif G, Sibyani AK. (2026). "Intracerebral Hemorrhage in a Middle-Aged Male With Classical Ehlers-Danlos Syndrome in the Absence of Macrovascular Lesions: A Case Report". DOI 10.7759/cureus.110138. PMID 42395220. Original article: <a href="https://doi.org/10.7759/cureus.110138">https://doi.org/10.7759/cureus.110138</a></span></li>
+<li id="ref-6"><span class="refnum">[6]</span><a class="backlink" href="#cite-6">^</a><span class="reftext">LaFave ER, Sink GB, Bhandari S, Rayfield EL, Readyoff AT, Spangenburg EE, Hvastkovs EG. (2026). "Assessment of DNA Variations From Two In Vivo Skeletal Muscle Disorder Mouse Models Using Complementary Square-Wave Voltammetry and LC-MS/MS Analysis". DOI 10.1002/cbic.70368. PMID 42107099. Original article: <a href="https://doi.org/10.1002/cbic.70368">https://doi.org/10.1002/cbic.70368</a></span></li>
+<li id="ref-7"><span class="refnum">[7]</span><a class="backlink" href="#cite-7">^</a><span class="reftext">Qu K, Sun Y, Liu F, Xing M, Han P. (2026). "Successful treatment of vacuum sealing drainage combined with super tension-relieving suture for nonhealing wound of a patient with classical Ehlers-Danlos syndrome". DOI 10.1016/j.jdcr.2026.04.006. PMID 42662778. Original article: <a href="https://doi.org/10.1016/j.jdcr.2026.04.006">https://doi.org/10.1016/j.jdcr.2026.04.006</a></span></li>
+<li id="ref-8"><span class="refnum">[8]</span><a class="backlink" href="#cite-8">^</a><span class="reftext">Larios A BR, Mendoza Blandón MS, Barahona Vargas S, Romero Ríos CK. (2026). "Bilateral optic neuritis and multiple nerve sheath tumors in a patient with genetically characterized Ehlers-Danlos syndrome: A rare co-occurrence". DOI 10.1016/j.radcr.2026.02.074. PMID 41960132. Original article: <a href="https://doi.org/10.1016/j.radcr.2026.02.074">https://doi.org/10.1016/j.radcr.2026.02.074</a></span></li>
+<li id="ref-9"><span class="refnum">[9]</span><a class="backlink" href="#cite-9">^</a><span class="reftext">Zhao J, Feng J. (2026). "A novel deep intronic COL5A1 variant in an Ehlers-Danlos syndrome family: functional characterization by minigene assay". DOI 10.1038/s41598-026-46346-8. PMID 41917426. Original article: <a href="https://doi.org/10.1038/s41598-026-46346-8">https://doi.org/10.1038/s41598-026-46346-8</a></span></li>
+<li id="ref-10"><span class="refnum">[10]</span><a class="backlink" href="#cite-10">^</a><span class="reftext">DiStefano MS, Eekhoff JD, Weiss SN, Nuss CA, Betts RL, Kuntz AF, Soslowsky LJ. (2026). "Developmental, but not Homeostatic, Collagen V Expression Regulates Mature Murine Supraspinatus Tendon Structure, Function, and Gene Expression". DOI 10.1002/jor.70164. PMID 41730690. Original article: <a href="https://doi.org/10.1002/jor.70164">https://doi.org/10.1002/jor.70164</a></span></li>
+<li id="ref-11"><span class="refnum">[11]</span><a class="backlink" href="#cite-11">^</a><span class="reftext">Anand L, Munro MJ, Shetty A, Dean J, Pagan J, Campbell J. (2025). "Diaphragmatic Hernia in a Newborn With COL1A1-Associated Classical Ehlers-Danlos Syndrome". DOI 10.1155/crig/5233998. PMID 41356277. Original article: <a href="https://doi.org/10.1155/crig/5233998">https://doi.org/10.1155/crig/5233998</a></span></li>
+<li id="ref-12"><span class="refnum">[12]</span><a class="backlink" href="#cite-12">^</a><span class="reftext">Junkiert-Czarnecka A, Maciak K, Kacprzak MM, Łobodzińska A, Sobczyńska-Tomaszewska A, Jurkiewicz A, Gora M, Burzynska B, Pilarska-Deltow M, Haus O. (2025). "Functional analysis of a novel variant in the COL5A1 gene in a Polish patient with the classical type of Ehlers-Danlos syndrome". DOI 10.3389/fgene.2025.1689587. PMID 41282475. Original article: <a href="https://doi.org/10.3389/fgene.2025.1689587">https://doi.org/10.3389/fgene.2025.1689587</a></span></li>
+<li id="ref-13"><span class="refnum">[13]</span><a class="backlink" href="#cite-13">^</a><span class="reftext">Rostami S, Lagziel T, Martinez SL, Kawaji Q, Hultman CS, Lavallee ME. (2025). "Complex Wound Reconstruction in a Patient With Ehlers-Danlos Syndrome". DOI 10.1097/gox.0000000000007120. PMID 40989941. Original article: <a href="https://doi.org/10.1097/gox.0000000000007120">https://doi.org/10.1097/gox.0000000000007120</a></span></li>
+<li id="ref-14"><span class="refnum">[14]</span><a class="backlink" href="#cite-14">^</a><span class="reftext">Leiphart RJ, Eekhoff JD, Weiss SN, Betts R, Carlson JA, Paglia-Garcés PL, Dyment NA, Birk DE, Soslowsky LJ. (2025). "Collagen V Influences Homeostatic Maintenance of Patellar Tendon Failure Properties in Mature Female Mice". DOI 10.1002/jor.70054. PMID 40854801. Original article: <a href="https://doi.org/10.1002/jor.70054">https://doi.org/10.1002/jor.70054</a></span></li>
+<li id="ref-15"><span class="refnum">[15]</span><a class="backlink" href="#cite-15">^</a><span class="reftext">Chong CWC, Chaudhuri D, Varikara K. (2025). "Rare vascular complications in classical Ehlers-Danlos syndromes". DOI 10.1136/bcr-2024-260109. PMID 39755536. Original article: <a href="https://doi.org/10.1136/bcr-2024-260109">https://doi.org/10.1136/bcr-2024-260109</a></span></li>
+</ol>
+</details>
+</main>
+<footer class="site">
+<p class="last-edited"><span class="clock" aria-hidden="true">🕐</span> <strong>Last updated 29 November 2026</strong></p>
+<p>This page is a mirror of the research pages on the home wiki.</p>
+<p><a href="condition-classical-eds.html">Standard version</a></p>
+</footer>
+</body>
+</html>
